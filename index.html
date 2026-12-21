@@ -1893,25 +1893,36 @@
     if (!data || !data.current || !data.daily) return;
     const c = data.current;
     const [icon, label] = wmo(c.weather_code);
-    $('wxIcon').textContent = icon;
-    $('wxTemp').textContent = Math.round(c.temperature_2m) + '°';
-    $('wxLabel').textContent = label;
-    $('wxSub').textContent = 'Feels like ' + Math.round(c.apparent_temperature) + '° · Wind ' + Math.round(c.wind_speed_10m) + ' mph · Humidity ' + Math.round(c.relative_humidity_2m) + '%';
+    setText($('wxIcon'), icon);
+    setText($('wxTemp'), Math.round(c.temperature_2m) + '°');
+    setText($('wxLabel'), label);
+    setText($('wxSub'), 'Feels like ' + Math.round(c.apparent_temperature) + '° · Wind ' + Math.round(c.wind_speed_10m) + ' mph · Humidity ' + Math.round(c.relative_humidity_2m) + '%');
     const days = $('wxDays');
-    days.innerHTML = '';
+    const list = (data.daily.time || []).slice(0, 5);
     const todayKey = ymd(new Date());
-    (data.daily.time || []).slice(0, 5).forEach((iso, i) => {
+    // Build the day cells once, then update their contents in place (no flicker on refresh).
+    if (days.children.length !== list.length) {
+      days.innerHTML = '';
+      list.forEach(() => {
+        const el = document.createElement('div');
+        el.className = 'wx-day';
+        el.innerHTML = '<div class="wx-dn"></div><div class="wx-di"></div><div class="wx-hl"></div><div class="wx-pp"></div>';
+        days.appendChild(el);
+      });
+    }
+    list.forEach((iso, i) => {
       const [y, m, d] = iso.split('-').map(Number);
       const dt = new Date(y, m - 1, d);
       const [ic] = wmo(data.daily.weather_code[i]);
-      const el = document.createElement('div');
-      el.className = 'wx-day' + (iso === todayKey ? ' today' : '');
+      const el = days.children[i];
+      const isToday = iso === todayKey;
+      el.classList.toggle('today', isToday);
+      setText(el.children[0], isToday ? 'Today' : dt.toLocaleDateString('en-US', { weekday: 'short' }));
+      setText(el.children[1], ic);
+      const hl = Math.round(data.daily.temperature_2m_max[i]) + '\u00B0 <span>' + Math.round(data.daily.temperature_2m_min[i]) + '\u00B0</span>';
+      if (el.children[2].innerHTML !== hl) el.children[2].innerHTML = hl;
       const pp = data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[i] : null;
-      el.innerHTML = '<div class="wx-dn">' + (iso === todayKey ? 'Today' : dt.toLocaleDateString('en-US', { weekday: 'short' })) + '</div>'
-        + '<div class="wx-di">' + ic + '</div>'
-        + '<div class="wx-hl">' + Math.round(data.daily.temperature_2m_max[i]) + '° <span>' + Math.round(data.daily.temperature_2m_min[i]) + '°</span></div>'
-        + '<div class="wx-pp">' + (pp != null ? '💧 ' + pp + '%' : '') + '</div>';
-      days.appendChild(el);
+      setText(el.children[3], pp != null ? '\uD83D\uDCA7 ' + pp + '%' : '');
     });
     if (savedAt) {
       const t = new Date(savedAt);
@@ -1919,40 +1930,90 @@
       $('wxUpdated').textContent = (stale ? 'Last updated ' : 'Updated ') + t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
     }
   }
-  async function loadWeather() {
+  let wxSavedAt = 0;
+  let wxInFlight = false;
+  let wxHasData = false;
+
+  function setText(el, value) { if (el && el.textContent !== value) el.textContent = value; }
+
+  // Show the last saved weather immediately on first paint, if there is one.
+  function showCachedWeather() {
     let cached = null;
     try { cached = JSON.parse(localStorage.getItem(WX_KEY) || 'null'); } catch (e) {}
-    if (cached && cached.data) renderWeather(cached.data, cached.savedAt);
+    if (cached && cached.data && cached.data.current && cached.data.daily) {
+      wxSavedAt = cached.savedAt || 0;
+      renderWeather(cached.data, cached.savedAt);
+      wxHasData = true;
+    }
+  }
+
+  // Silent background fetch: never shows a loading state, updates values in place,
+  // and keeps the last good values if the request fails.
+  async function loadWeather() {
+    if (wxInFlight) return;
+    wxInFlight = true;
     try {
       const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
       const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
-      const res = await fetch(WX_URL, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' });
+      const sep = WX_URL.indexOf('?') >= 0 ? '&' : '?';
+      const res = await fetch(WX_URL + sep + '_=' + Date.now(), ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' });
       if (timer) clearTimeout(timer);
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
+      if (!data || !data.current || !data.daily) throw new Error('bad data');
       const savedAt = Date.now();
+      wxSavedAt = savedAt;
       renderWeather(data, savedAt);
+      wxHasData = true;
       try { localStorage.setItem(WX_KEY, JSON.stringify({ data, savedAt })); } catch (e) {}
     } catch (e) {
-      if (!(cached && cached.data)) {
-        $('wxLabel').textContent = 'Weather unavailable';
-        $('wxSub').textContent = 'Will retry automatically';
+      if (!wxHasData) {
+        setText($('wxLabel'), 'Weather unavailable');
+        setText($('wxSub'), 'Will retry automatically');
       }
+    } finally {
+      wxInFlight = false;
     }
+  }
+
+  function refreshWeatherIfOlderThan(ms) {
+    if (!wxSavedAt || Date.now() - wxSavedAt > ms) loadWeather();
+  }
+
+  /* ---------- Resume / day rollover ---------- */
+  let lastSeenDay = ymd(new Date());
+  function checkDayRollover() {
+    const today = ymd(new Date());
+    if (today !== lastSeenDay) {
+      lastSeenDay = today;
+      quoteOffset = 0;
+      showQuote();
+      schedPinned = false;
+    }
+  }
+  function onResume() {
+    checkDayRollover();
+    render();
+    renderCheckins();
+    renderSchedule();
+    updateClock();
+    refreshWeatherIfOlderThan(2 * 60000);
   }
 
   /* ---------- Start ---------- */
   render();
   updateClock();
   renderSchedule();
+  showCachedWeather();
   loadWeather();
-  setInterval(() => { updateClock(); renderSchedule(); }, 30000);
-  setInterval(loadWeather, 15 * 60000);
+  setInterval(() => { checkDayRollover(); updateClock(); renderSchedule(); }, 30000);
+  setInterval(loadWeather, 5 * 60 * 1000);
   showQuote();
   renderCheckins();
   renderJournal();
   setInterval(render, 1000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); renderCheckins(); } });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) onResume(); });
+  window.addEventListener('pageshow', (e) => { if (e.persisted) onResume(); });
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {

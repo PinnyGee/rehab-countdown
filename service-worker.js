@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rehab-countdown-v4';
+const CACHE_NAME = 'rehab-countdown-v5';
 const ASSETS = [
   './',
   './index.html',
