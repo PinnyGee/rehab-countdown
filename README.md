@@ -18,7 +18,7 @@ All day counts use local calendar dates, so they stay correct across the March d
 - **Day X of 90** progress ring and a 90-tile progress grid (tap any tile to see its date)
 - Countdown cards for the 60-day and 90-day targets
 - Milestone badges for days 7, 14, 30, 45, 60 and 90
-- A daily quote near the top, drawn from 398 positive quotes with author credits, plus a button for another one
+- A daily quote near the top, drawn from 563 positive quotes by named authors, plus a button for another one
 - Celebration banner and confetti when the 60-day or 90-day target is reached
 - Private daily mood check-in (1–5), check-in streak, and a journal with add/edit/delete — stored only in the browser on your device, with JSON export/import backup
 - Shareable progress card image (iOS share sheet, or download)
