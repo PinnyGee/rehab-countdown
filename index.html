@@ -288,20 +288,197 @@
   #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
   @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
   @media (max-width: 360px) { .ring-day { font-size: 3.3rem; } .grid { gap: 4px; } }
+
+  /* ===== Layout refresh: compact mobile + TV dashboard ===== */
+  body { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
+  main { max-width: 560px; gap: 12px; }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; padding: 2px 4px 0; }
+  .brand { display: flex; flex-direction: column; }
+  .hello { font-size: 1.8rem; }
+  .subtitle { font-size: 0.9rem; margin-top: 2px; }
+  .topbar-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .clock { text-align: right; line-height: 1.15; }
+  .clock-time { display: block; font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+  .clock-date { display: block; font-size: 0.74rem; color: var(--muted); font-weight: 500; white-space: nowrap; }
+  .themes-top { display: none; }
+  .dash, .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+  .card { padding: 16px; border-radius: 20px; }
+
+  /* Quote */
+  .quote-card { text-align: center; padding: 16px 18px 10px; border-color: color-mix(in srgb, var(--accent) 22%, transparent); }
+  .quote-text { font-size: 1.08rem; line-height: 1.5; font-weight: 500; font-style: italic; text-wrap: balance; }
+  .quote-by { font-size: 0.8rem; margin-top: 8px; }
+  .quote-card .link-btn { padding: 6px 6px 2px; }
+
+  /* Compact horizontal hero */
+  .hero { flex-direction: row; align-items: center; justify-content: flex-start; gap: 16px; padding: 14px 16px; }
+  .ring-wrap { width: 80px; flex: 0 0 80px; }
+  .ring-bg, .ring-fg { stroke-width: 16; }
+  .ring-day { font-size: 1.9rem; margin: 0; }
+  .hero-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .hero-title { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+  .hero-meta { margin-top: 0; justify-content: flex-start; gap: 6px; }
+  .pill { font-size: 0.74rem; padding: 4px 9px; }
+
+  /* Compact targets */
+  .targets { gap: 10px; }
+  .target { padding: 12px 12px 11px; }
+  .t-name { font-size: 0.88rem; }
+  .t-badge { margin-top: 4px; font-size: 0.64rem; padding: 2px 7px; }
+  .t-days { font-size: 1.85rem; margin-top: 8px; }
+  .t-days small { font-size: 0.74rem; }
+  .t-clock { font-size: 0.72rem; margin-top: 3px; }
+  .t-date { font-size: 0.72rem; margin-top: 6px; }
+  .bar { height: 5px; margin-top: 8px; }
+  .t-pct { font-size: 0.7rem; margin-top: 4px; }
+
+  /* Schedule */
+  .day-tabs { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; padding: 3px; border-radius: 12px; background: var(--tile); }
+  .day-tab { border: none; background: transparent; color: var(--muted); font-size: 0.74rem; font-weight: 600; padding: 6px 0; border-radius: 9px; position: relative; }
+  .day-tab.on { background: var(--accent); color: #06201d; }
+  [data-theme="sunrise"] .day-tab.on { color: #2a1206; }
+  [data-theme="light"] .day-tab.on { color: #fff; }
+  .day-tab.is-today:not(.on)::after { content: ""; position: absolute; left: 50%; bottom: 2px; width: 4px; height: 4px; margin-left: -2px; border-radius: 50%; background: var(--accent); }
+  .now-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+  .now-strip[hidden] { display: none; }
+  .ns-item { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: 12px; background: var(--input); border: 1px solid var(--border); min-width: 0; }
+  .ns-label { font-size: 0.62rem; font-weight: 800; letter-spacing: 0.1em; }
+  .ns-label.now { color: var(--accent); }
+  .ns-label.next { color: var(--gold); }
+  .ns-text { font-size: 0.84rem; font-weight: 600; line-height: 1.3; }
+  .ns-text small { display: block; font-weight: 500; color: var(--muted); font-size: 0.72rem; margin-top: 1px; }
+  .sched-list { list-style: none; margin-top: 10px; display: flex; flex-direction: column; }
+  .sched-row { display: grid; grid-template-columns: 92px 1fr auto; align-items: center; gap: 8px; padding: 8px 8px; border-radius: 10px; border-top: 1px solid var(--border); }
+  .sched-row:first-child { border-top: none; }
+  .sched-time { font-size: 0.76rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sched-act { font-size: 0.9rem; font-weight: 500; min-width: 0; }
+  .sched-note { display: inline-block; margin-top: 3px; font-size: 0.68rem; color: var(--muted); background: var(--tile); padding: 2px 7px; border-radius: 999px; }
+  .sched-badge { font-size: 0.6rem; font-weight: 800; letter-spacing: 0.08em; padding: 3px 7px; border-radius: 999px; white-space: nowrap; }
+  .sched-row.past { opacity: 0.45; }
+  .sched-row.past .sched-act::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+  .sched-row.now { background: var(--accent-soft); border-top-color: transparent; box-shadow: inset 3px 0 0 var(--accent); }
+  .sched-row.now .sched-act { font-weight: 700; }
+  .sched-row.now .sched-time { color: var(--text); }
+  .sched-row.now .sched-badge { background: var(--accent); color: #06201d; }
+  [data-theme="sunrise"] .sched-row.now .sched-badge { color: #2a1206; }
+  [data-theme="light"] .sched-row.now .sched-badge { color: #fff; }
+  .sched-row.next { box-shadow: inset 3px 0 0 var(--gold); }
+  .sched-row.next .sched-badge { background: var(--gold-soft); color: var(--gold); }
+
+  /* Weather */
+  .wx-now { display: flex; align-items: center; gap: 12px; }
+  .wx-icon { font-size: 2.2rem; line-height: 1; }
+  .wx-temp { font-size: 2.2rem; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .wx-label { font-size: 0.92rem; font-weight: 600; }
+  .wx-sub { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+  .wx-days { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 12px; }
+  .wx-day { text-align: center; padding: 8px 2px; border-radius: 12px; background: var(--input); border: 1px solid var(--border); }
+  .wx-day.today { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+  .wx-dn { font-size: 0.72rem; font-weight: 700; color: var(--muted); }
+  .wx-day.today .wx-dn { color: var(--accent); }
+  .wx-di { font-size: 1.25rem; line-height: 1.3; }
+  .wx-hl { font-size: 0.78rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .wx-hl span { color: var(--muted); font-weight: 500; }
+  .wx-pp { font-size: 0.66rem; color: var(--hope); margin-top: 2px; min-height: 0.9em; }
+
+  /* Slim theme bar */
+  .theme-bar { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 2px 0; }
+  .theme-bar-label { font-size: 0.74rem; color: var(--muted); font-weight: 600; }
+  .theme-bar .themes { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--tile); border: 1px solid var(--border); }
+  .theme-bar .theme-btn, .themes-top .theme-btn { flex-direction: row; gap: 5px; border: none; background: transparent; border-radius: 999px; padding: 5px 10px; font-size: 0.74rem; color: var(--muted); white-space: nowrap; }
+  .theme-bar .theme-btn.on, .themes-top .theme-btn.on { background: var(--card-solid); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.18); }
+  .theme-bar .theme-dot, .themes-top .theme-dot { width: 12px; height: 12px; }
+
+  /* Footer */
+  footer { display: flex; flex-direction: column; align-items: center; gap: 3px; padding-top: 6px; }
+  .foot-logo { background: #ffffff; border-radius: 16px; padding: 8px 12px; margin-bottom: 6px; box-shadow: 0 2px 10px rgba(0,0,0,0.12); border: 1px solid rgba(0,0,0,0.06); line-height: 0; }
+  .foot-logo img { width: 104px; height: auto; display: block; }
+  .foot-name { color: var(--text); font-weight: 600; font-size: 0.86rem; }
+  .foot-entry { margin-top: 4px; }
+  .foot-entry strong { color: var(--text); font-weight: 600; }
+  .foot-note { margin-top: 6px; font-style: italic; }
+
+  @media (max-width: 360px) {
+    .ring-day { font-size: 1.7rem; }
+    .sched-row { grid-template-columns: 80px 1fr auto; }
+    .hello { font-size: 1.6rem; }
+  }
+
+  /* Tablet */
+  @media (min-width: 768px) {
+    main { max-width: 760px; }
+  }
+
+  /* TV / desktop dashboard */
+  @media (min-width: 1100px) {
+    main { max-width: 1180px; gap: 16px; }
+    .dash { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .col { gap: 16px; }
+    .topbar { padding: 6px 6px 4px; }
+    .brand { flex-direction: row; align-items: baseline; gap: 14px; }
+    .hello { font-size: 2.3rem; }
+    .subtitle { font-size: 1.1rem; }
+    .subtitle::before { content: "· "; color: var(--muted); }
+    .topbar-right { flex-direction: row; align-items: center; gap: 18px; }
+    .clock-time { font-size: 1.6rem; }
+    .clock-date { font-size: 0.9rem; }
+    .themes-top { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--tile); border: 1px solid var(--border); }
+    .theme-bar { display: none; }
+    .card { padding: 20px; }
+    .quote-card { padding: 26px 30px 16px; }
+    .quote-text { font-size: 1.45rem; line-height: 1.45; }
+    .quote-by { font-size: 0.95rem; }
+    .hero { padding: 18px 22px; gap: 22px; }
+    .ring-wrap { width: 104px; flex-basis: 104px; }
+    .ring-day { font-size: 2.4rem; }
+    .hero-title { font-size: 1.8rem; }
+    .pill { font-size: 0.84rem; padding: 5px 11px; }
+    .t-days { font-size: 2.3rem; }
+    .t-name { font-size: 1rem; }
+    .card-title { font-size: 1.12rem; }
+    .sched-act { font-size: 1rem; }
+    .sched-time { font-size: 0.84rem; }
+    .sched-row { grid-template-columns: 112px 1fr auto; padding: 9px 10px; }
+    .day-tab { font-size: 0.84rem; padding: 8px 0; }
+    .ns-text { font-size: 0.98rem; }
+    .wx-temp { font-size: 2.6rem; }
+    .foot-logo img { width: 124px; }
+  }
+  @media (min-width: 1280px) {
+    main { max-width: 1440px; }
+  }
+  @media (min-width: 1400px) {
+    body { font-size: 17px; }
+    .hello { font-size: 2.6rem; }
+    .quote-text { font-size: 1.65rem; }
+    .hero-title { font-size: 2rem; }
+    .ring-wrap { width: 116px; flex-basis: 116px; }
+    .t-days { font-size: 2.6rem; }
+    .clock-time { font-size: 1.85rem; }
+    .sched-act { font-size: 1.06rem; }
+    .tile { border-radius: 9px; }
+  }
 </style>
 </head>
 <body>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <main>
-  <header>
-    <h1 class="hello">Hey Pinny 👋</h1>
-    <p class="subtitle">One day at a time</p>
-    <div class="location">
-      <strong><span class="pin">📍</span>Lexington Recovery Center</strong>
-      <span>3rd Floor, Garnet Health Medical Center</span>
-      <span>Harris, NY</span>
+  <header class="topbar">
+    <div class="brand">
+      <h1 class="hello">Hey Pinny 👋</h1>
+      <p class="subtitle">One day at a time</p>
     </div>
-    <p class="entry">Entered: <strong>Tuesday, December 15, 2026</strong></p>
+    <div class="topbar-right">
+      <div class="clock" aria-live="off">
+        <span class="clock-time" id="clockTime">--:--</span>
+        <span class="clock-date" id="clockDate"></span>
+      </div>
+      <div class="themes themes-top" role="group" aria-label="Color theme">
+        <button class="theme-btn" type="button" data-theme-choice="teal"><span class="theme-dot teal"></span>Teal</button>
+        <button class="theme-btn" type="button" data-theme-choice="sunrise"><span class="theme-dot sunrise"></span>Sunrise</button>
+        <button class="theme-btn" type="button" data-theme-choice="light"><span class="theme-dot light"></span>Light</button>
+      </div>
+    </div>
   </header>
 
   <div class="congrats" id="congrats" role="status">
@@ -309,125 +486,173 @@
     <div class="small" id="congratsText"></div>
   </div>
 
-  <section class="card hero" aria-label="Day progress">
-    <div class="ring-wrap">
-      <svg viewBox="0 0 200 200" aria-hidden="true">
-        <defs>
-          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="var(--accent2)" style="stop-color: var(--accent2)"/>
-            <stop offset="100%" stop-color="var(--accent)" style="stop-color: var(--accent)"/>
-          </linearGradient>
-        </defs>
-        <circle class="ring-bg" cx="100" cy="100" r="86"/>
-        <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="86"/>
-        <circle class="ring-mark" id="ringMark60" r="5"/>
-      </svg>
-      <div class="ring-center">
-        <div class="ring-label">Day</div>
-        <div class="ring-day" id="dayNum">–</div>
-        <div class="ring-of">of 90</div>
+  <div class="dash">
+    <div class="col col-left">
+    <section class="card quote-card" aria-label="Daily motivation">
+      <div class="quote-text" id="quoteText"></div>
+      <div class="quote-by" id="quoteBy"></div>
+      <button class="link-btn" id="nextQuote" type="button">Another quote ↻</button>
+    </section>
+
+    <section class="card hero" aria-label="Day progress">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <defs>
+            <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="var(--accent2)" style="stop-color: var(--accent2)"/>
+              <stop offset="100%" stop-color="var(--accent)" style="stop-color: var(--accent)"/>
+            </linearGradient>
+          </defs>
+          <circle class="ring-bg" cx="100" cy="100" r="86"/>
+          <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="86"/>
+          <circle class="ring-mark" id="ringMark60" r="6"/>
+        </svg>
+        <div class="ring-center">
+          <div class="ring-day" id="dayNum">–</div>
+        </div>
       </div>
-    </div>
-    <div class="hero-meta">
-      <span class="pill" id="pctDone">0% complete</span>
-      <span class="pill gold" id="daysDone">0 days completed</span>
-    </div>
-  </section>
+      <div class="hero-side">
+        <div class="hero-title">Day <span id="dayNumSide">–</span> of 90</div>
+        <div class="hero-meta">
+          <span class="pill" id="pctDone">0% complete</span>
+          <span class="pill gold" id="daysDone">0 days completed</span>
+        </div>
+      </div>
+    </section>
 
-  <section class="targets" aria-label="Targets">
-    <div class="card target early">
-      <div class="t-name">60-Day Hope</div>
-      <span class="t-badge">Possible early exit</span>
-      <div class="t-days"><span id="daysTo60">–</span><small id="daysTo60Label">days</small></div>
-      <div class="t-clock" id="clock60"></div>
-      <div class="t-date">Saturday, Feb 13, 2027</div>
-      <div class="bar"><div id="bar60"></div></div>
-      <div class="t-pct" id="pct60"></div>
-    </div>
-    <div class="card target full">
-      <div class="t-name">90-Day Full Program</div>
-      <span class="t-badge">Full stay</span>
-      <div class="t-days"><span id="daysTo90">–</span><small id="daysTo90Label">days</small></div>
-      <div class="t-clock" id="clock90"></div>
-      <div class="t-date">Monday, Mar 15, 2027</div>
-      <div class="bar"><div id="bar90"></div></div>
-      <div class="t-pct" id="pct90"></div>
-    </div>
-  </section>
+    <section class="targets" aria-label="Targets">
+      <div class="card target early">
+        <div class="t-name">60-Day Hope</div>
+        <span class="t-badge">Possible early exit</span>
+        <div class="t-days"><span id="daysTo60">–</span><small id="daysTo60Label">days</small></div>
+        <div class="t-clock" id="clock60"></div>
+        <div class="t-date">Saturday, Feb 13, 2027</div>
+        <div class="bar"><div id="bar60"></div></div>
+        <div class="t-pct" id="pct60"></div>
+      </div>
+      <div class="card target full">
+        <div class="t-name">90-Day Full Program</div>
+        <span class="t-badge">Full stay</span>
+        <div class="t-days"><span id="daysTo90">–</span><small id="daysTo90Label">days</small></div>
+        <div class="t-clock" id="clock90"></div>
+        <div class="t-date">Monday, Mar 15, 2027</div>
+        <div class="bar"><div id="bar90"></div></div>
+        <div class="t-pct" id="pct90"></div>
+      </div>
+    </section>
 
-  <section class="card" aria-label="90-day progress grid">
-    <div class="section-head">
-      <div class="card-title">Your 90 days</div>
-      <div class="hint">Tap a day</div>
-    </div>
-    <div class="grid" id="grid"></div>
-    <div class="tile-info" id="tileInfo">Each square is one day of your stay.</div>
-    <div class="legend">
-      <span><i class="sw done"></i>Completed</span>
-      <span><i class="sw today"></i>Today</span>
-      <span><i class="sw gold"></i>Day 60 &amp; 90</span>
-    </div>
-  </section>
+    <section class="card" aria-label="90-day progress grid">
+      <div class="section-head">
+        <div class="card-title">Your 90 days</div>
+        <div class="hint">Tap a day</div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="tile-info" id="tileInfo">Each square is one day of your stay.</div>
+      <div class="legend">
+        <span><i class="sw done"></i>Completed</span>
+        <span><i class="sw today"></i>Today</span>
+        <span><i class="sw gold"></i>Day 60 &amp; 90</span>
+      </div>
+    </section>
 
-  <section class="card" aria-label="Milestones">
-    <div class="section-head"><div class="card-title">Milestones</div></div>
-    <div class="milestones" id="milestones"></div>
-  </section>
-
-  <section class="card quote-card" aria-label="Daily motivation">
-    <div class="quote-text" id="quoteText"></div>
-    <div class="quote-by" id="quoteBy"></div>
-    <button class="link-btn" id="nextQuote" type="button">Another quote ↻</button>
-  </section>
-
-  <section class="card" aria-label="Private check-in and journal">
-    <div class="section-head">
-      <div class="card-title">Daily check-in</div>
-      <span class="private">🔒 Private · saved only on this device</span>
+    <section class="card" aria-label="Milestones">
+      <div class="section-head"><div class="card-title">Milestones</div></div>
+      <div class="milestones" id="milestones"></div>
+    </section>
     </div>
-    <div class="moods" id="moods" role="group" aria-label="How are you feeling today?"></div>
-    <div class="streak" id="streak"></div>
-    <div class="mood-history" id="moodHistory" aria-label="Last 7 days of check-ins"></div>
 
-    <div class="divider"></div>
-    <div class="section-head" style="margin-bottom:10px">
-      <div class="card-title">Journal</div>
-      <span class="private">🔒 Private</span>
-    </div>
-    <textarea id="journalText" maxlength="4000" placeholder="Write a note to yourself…" aria-label="Journal note"></textarea>
-    <div class="row">
-      <button class="btn primary" id="saveJournal" type="button">Save note</button>
-      <button class="btn" id="cancelEdit" type="button" hidden>Cancel</button>
-    </div>
-    <ul class="entries" id="entries"></ul>
-    <div class="empty" id="noEntries">No notes yet.</div>
-    <div class="backup">
-      <button class="btn small" id="exportBtn" type="button">Export backup</button>
-      <button class="btn small" id="importBtn" type="button">Import backup</button>
-      <input type="file" id="importFile" accept="application/json,.json" hidden>
-    </div>
-    <div class="status" id="journalStatus" role="status"></div>
-  </section>
+    <div class="col col-right">
+    <section class="card schedule-card" aria-label="Daily schedule">
+      <div class="section-head">
+        <div class="card-title">Daily Schedule</div>
+        <div class="hint" id="schedDayLabel"></div>
+      </div>
+      <div class="day-tabs" id="dayTabs" role="tablist" aria-label="Day of week"></div>
+      <div class="now-strip" id="nowStrip" hidden>
+        <div class="ns-item"><span class="ns-label now">NOW</span><span class="ns-text" id="nsNow">—</span></div>
+        <div class="ns-item"><span class="ns-label next">UP NEXT</span><span class="ns-text" id="nsNext">—</span></div>
+      </div>
+      <ol class="sched-list" id="schedList"></ol>
+    </section>
 
-  <section class="card share-card" aria-label="Share progress">
-    <div class="section-head" style="justify-content:center"><div class="card-title">Share your progress</div></div>
-    <img class="share-preview" id="sharePreview" alt="Progress card preview">
-    <button class="btn primary" id="shareBtn" type="button">Create progress card</button>
-    <div class="status" id="shareStatus" role="status"></div>
-  </section>
+    <section class="card weather-card" aria-label="Weather in Harris, NY">
+      <div class="section-head">
+        <div class="card-title">Weather · Harris, NY</div>
+        <div class="hint" id="wxUpdated"></div>
+      </div>
+      <div class="wx-now" id="wxNow">
+        <div class="wx-icon" id="wxIcon">·</div>
+        <div class="wx-temp" id="wxTemp">--°</div>
+        <div class="wx-desc">
+          <div class="wx-label" id="wxLabel">Loading…</div>
+          <div class="wx-sub" id="wxSub"></div>
+        </div>
+      </div>
+      <div class="wx-days" id="wxDays"></div>
+    </section>
 
-  <section class="card" aria-label="Color theme">
-    <div class="section-head"><div class="card-title">Theme</div></div>
-    <div class="themes" id="themes">
+    <section class="card" aria-label="Private check-in and journal">
+      <div class="section-head">
+        <div class="card-title">Daily check-in</div>
+        <span class="private">🔒 Private · saved only on this device</span>
+      </div>
+      <div class="moods" id="moods" role="group" aria-label="How are you feeling today?"></div>
+      <div class="streak" id="streak"></div>
+      <div class="mood-history" id="moodHistory" aria-label="Last 7 days of check-ins"></div>
+
+      <div class="divider"></div>
+      <div class="section-head" style="margin-bottom:10px">
+        <div class="card-title">Journal</div>
+        <span class="private">🔒 Private</span>
+      </div>
+      <textarea id="journalText" maxlength="4000" placeholder="Write a note to yourself…" aria-label="Journal note"></textarea>
+      <div class="row">
+        <button class="btn primary" id="saveJournal" type="button">Save note</button>
+        <button class="btn" id="cancelEdit" type="button" hidden>Cancel</button>
+      </div>
+      <ul class="entries" id="entries"></ul>
+      <div class="empty" id="noEntries">No notes yet.</div>
+      <div class="backup">
+        <button class="btn small" id="exportBtn" type="button">Export backup</button>
+        <button class="btn small" id="importBtn" type="button">Import backup</button>
+        <input type="file" id="importFile" accept="application/json,.json" hidden>
+      </div>
+      <div class="status" id="journalStatus" role="status"></div>
+    </section>
+
+    <section class="card share-card" aria-label="Share progress">
+      <div class="section-head" style="justify-content:center"><div class="card-title">Share your progress</div></div>
+      <img class="share-preview" id="sharePreview" alt="Progress card preview">
+      <button class="btn primary" id="shareBtn" type="button">Create progress card</button>
+      <div class="status" id="shareStatus" role="status"></div>
+    </section>
+    </div>
+  </div>
+
+  <div class="theme-bar" aria-label="Color theme">
+    <span class="theme-bar-label">Theme</span>
+    <div class="themes" role="group" aria-label="Color theme">
       <button class="theme-btn" type="button" data-theme-choice="teal"><span class="theme-dot teal"></span>Calm Teal</button>
       <button class="theme-btn" type="button" data-theme-choice="sunrise"><span class="theme-dot sunrise"></span>Warm Sunrise</button>
       <button class="theme-btn" type="button" data-theme-choice="light"><span class="theme-dot light"></span>Soft Light</button>
     </div>
-  </section>
+  </div>
+
+
+
+
+
+
+
+
+
 
   <footer>
-    Lexington Recovery Center · 3rd Floor, Garnet Health Medical Center, Harris, NY<br>
-    You've got this, Pinny. One day at a time.
+    <div class="foot-logo"><img src="icons/lexington-logo.svg" alt="Lexington Center for Recovery logo" width="240" height="164"></div>
+    <div class="foot-name">Lexington Center for Recovery, Inc.</div>
+    <div>3rd Floor, Garnet Health Medical Center, Harris, NY</div>
+    <div class="foot-entry">Entered: <strong>Tuesday, December 15, 2026</strong></div>
+    <div class="foot-note">You've got this, Pinny. One day at a time.</div>
   </footer>
 </main>
 
@@ -539,40 +764,404 @@
 
   /* ---------- Quotes ---------- */
   const QUOTES = [
-    ['One day at a time.', ''],
-    ['Progress, not perfection.', ''],
-    ['Every day you stay is a day you choose yourself.', ''],
-    ['You don\u2019t have to be perfect, you just have to keep going.', ''],
-    ['Small steps every day add up to big change.', ''],
-    ['The comeback is always stronger than the setback.', ''],
-    ['Courage isn\u2019t the absence of fear; it\u2019s moving forward anyway.', ''],
-    ['Today is a fresh chance to do the next right thing.', ''],
-    ['Healing takes time, and asking for help is a courageous step.', ''],
-    ['You are stronger than you think.', ''],
-    ['Fall seven times, stand up eight.', 'Japanese proverb'],
-    ['It does not matter how slowly you go as long as you do not stop.', 'Confucius'],
-    ['Rock bottom became the solid foundation on which I rebuilt my life.', 'J.K. Rowling'],
-    ['The best time to plant a tree was 20 years ago. The second best time is now.', ''],
-    ['Believe you can and you\u2019re halfway there.', 'Theodore Roosevelt'],
-    ['Start where you are. Use what you have. Do what you can.', 'Arthur Ashe'],
-    ['Tough times never last, but tough people do.', 'Robert H. Schuller'],
-    ['What lies behind us and what lies before us are tiny matters compared to what lies within us.', 'Ralph Waldo Emerson'],
-    ['The only way out is through.', 'Robert Frost'],
-    ['Be patient with yourself. Nothing in nature blooms all year.', ''],
-    ['Your present circumstances don\u2019t determine where you can go; they merely determine where you start.', 'Nido Qubein'],
-    ['Recovery is not a race. You don\u2019t have to feel guilty if it takes you longer than you thought it would.', ''],
-    ['Each morning we are born again. What we do today is what matters most.', 'Buddha'],
-    ['Strength doesn\u2019t come from what you can do. It comes from overcoming the things you once thought you couldn\u2019t.', 'Rikki Rogers'],
-    ['You are worth the effort it takes to heal.', ''],
-    ['Keep going. The people who love you are cheering for you.', ''],
-    ['A little progress each day adds up to big results.', ''],
-    ['Hardships often prepare ordinary people for an extraordinary destiny.', 'C.S. Lewis'],
-    ['Don\u2019t count the days, make the days count.', 'Muhammad Ali'],
-    ['The secret of getting ahead is getting started.', 'Mark Twain'],
-    ['It always seems impossible until it\u2019s done.', 'Nelson Mandela'],
-    ['New beginnings are often disguised as painful endings.', 'Lao Tzu'],
-    ['Pinny, you showed up. That matters more than you know.', ''],
-    ['Breathe. Today only asks one thing of you: just for today.', '']
+    ["One day at a time.", "Daily reminder"],
+    ["Progress, not perfection.", "Daily reminder"],
+    ["Every day you stay is a day you choose yourself.", "Daily reminder"],
+    ["You don't have to be perfect, you just have to keep going.", "Daily reminder"],
+    ["Small steps every day add up to big change.", "Daily reminder"],
+    ["The comeback is always stronger than the setback.", "Daily reminder"],
+    ["Courage isn't the absence of fear; it's moving forward anyway.", "Daily reminder"],
+    ["Today is a fresh chance to do the next right thing.", "Daily reminder"],
+    ["Healing takes time, and asking for help is a courageous step.", "Daily reminder"],
+    ["You are stronger than you think.", "Daily reminder"],
+    ["Fall seven times, stand up eight.", "Japanese proverb"],
+    ["It does not matter how slowly you go as long as you do not stop.", "Proverb"],
+    ["Rock bottom became the solid foundation on which I rebuilt my life.", "J.K. Rowling"],
+    ["The best time to plant a tree was 20 years ago. The second best time is now.", "Proverb"],
+    ["Start where you are. Use what you have. Do what you can.", "Arthur Ashe"],
+    ["Tough times never last, but tough people do.", "Robert H. Schuller"],
+    ["What lies behind us and what lies before us are tiny matters compared to what lies within us.", "Ralph Waldo Emerson"],
+    ["The best way out is always through.", "Robert Frost"],
+    ["Be patient with yourself. Nothing in nature blooms all year.", "Daily reminder"],
+    ["Your present circumstances don't determine where you can go; they merely determine where you start.", "Nido Qubein"],
+    ["Recovery is not a race. You don't have to feel guilty if it takes you longer than you thought it would.", "Daily reminder"],
+    ["Each morning is a new beginning. What we do today is what matters most.", "Daily reminder"],
+    ["Strength doesn't come from what you can do. It comes from overcoming the things you once thought you couldn't.", "Daily reminder"],
+    ["You are worth the effort it takes to heal.", "Daily reminder"],
+    ["Keep going. The people who love you are cheering for you.", "Daily reminder"],
+    ["A little progress each day adds up to big results.", "Daily reminder"],
+    ["Hardships often prepare ordinary people for an extraordinary destiny.", "C.S. Lewis"],
+    ["Don't count the days, make the days count.", "Muhammad Ali"],
+    ["It always seems impossible until it's done.", "Daily reminder"],
+    ["Every ending can become the start of something new.", "Daily reminder"],
+    ["Pinny, you showed up. That matters more than you know.", "Daily reminder"],
+    ["Breathe. Today only asks one thing of you: just for today.", "Daily reminder"],
+    ["The impediment to action advances action. What stands in the way becomes the way.", "Marcus Aurelius"],
+    ["Waste no more time arguing about what a good man should be. Be one.", "Marcus Aurelius"],
+    ["Very little is needed to make a happy life; it is all within yourself, in your way of thinking.", "Marcus Aurelius"],
+    ["The happiness of your life depends upon the quality of your thoughts.", "Marcus Aurelius"],
+    ["Look well into thyself; there is a source of strength which will always spring up if thou wilt always look there.", "Marcus Aurelius"],
+    ["When you arise in the morning, think of what a precious privilege it is to be alive — to breathe, to think, to enjoy, to love.", "Marcus Aurelius"],
+    ["The soul becomes dyed with the color of its thoughts.", "Marcus Aurelius"],
+    ["Accept the things to which fate binds you, and love the people with whom fate brings you together, but do so with all your heart.", "Marcus Aurelius"],
+    ["Confine yourself to the present.", "Marcus Aurelius"],
+    ["If it is not right, do not do it; if it is not true, do not say it.", "Marcus Aurelius"],
+    ["Dwell on the beauty of life. Watch the stars, and see yourself running with them.", "Marcus Aurelius"],
+    ["The universe is transformation: life is opinion.", "Marcus Aurelius"],
+    ["Be tolerant with others and strict with yourself.", "Marcus Aurelius"],
+    ["It is not because things are difficult that we do not dare; it is because we do not dare that they are difficult.", "Seneca"],
+    ["Begin at once to live, and count each separate day as a separate life.", "Seneca"],
+    ["Sometimes even to live is an act of courage.", "Seneca"],
+    ["Every new beginning comes from some other beginning's end.", "Seneca"],
+    ["While we wait for life, life passes.", "Seneca"],
+    ["Luck is what happens when preparation meets opportunity.", "Daily reminder"],
+    ["As long as you live, keep learning how to live.", "Seneca"],
+    ["Difficulties strengthen the mind, as labor does the body.", "Seneca"],
+    ["True happiness is to enjoy the present, without anxious dependence upon the future.", "Seneca"],
+    ["It is not the man who has too little, but the man who craves more, that is poor.", "Seneca"],
+    ["The whole future lies in uncertainty: live immediately.", "Seneca"],
+    ["When we are no longer able to change a situation, we are challenged to change ourselves.", "Viktor E. Frankl"],
+    ["Everything can be taken from a man but one thing: the last of the human freedoms — to choose one's attitude in any given set of circumstances.", "Viktor E. Frankl"],
+    ["Between stimulus and response there is a space. In that space is our power to choose our response.", "Daily reminder"],
+    ["Those who have a 'why' to live can bear with almost any 'how'.", "Friedrich Nietzsche"],
+    ["What is to give light must endure burning.", "Viktor E. Frankl"],
+    ["Live as if you were living a second time, and as though you had acted wrongly the first time.", "Viktor E. Frankl"],
+    ["You may encounter many defeats, but you must not be defeated.", "Maya Angelou"],
+    ["If you don't like something, change it. If you can't change it, change your attitude.", "Maya Angelou"],
+    ["Nothing will work unless you do.", "Maya Angelou"],
+    ["My mission in life is not merely to survive, but to thrive; and to do so with some passion, some compassion, some humor, and some style.", "Maya Angelou"],
+    ["You may not control all the events that happen to you, but you can decide not to be reduced by them.", "Maya Angelou"],
+    ["We delight in the beauty of the butterfly, but rarely admit the changes it has gone through to achieve that beauty.", "Maya Angelou"],
+    ["If you are always trying to be normal, you will never know how amazing you can be.", "Maya Angelou"],
+    ["Try to be a rainbow in someone's cloud.", "Maya Angelou"],
+    ["All great achievements require time.", "Maya Angelou"],
+    ["Do the best you can until you know better. Then when you know better, do better.", "Maya Angelou"],
+    ["I learned that courage was not the absence of fear, but the triumph over it.", "Nelson Mandela"],
+    ["After climbing a great hill, one only finds that there are many more hills to climb.", "Nelson Mandela"],
+    ["It is in the character of growth that we should learn from both pleasant and unpleasant experiences.", "Nelson Mandela"],
+    ["A good head and a good heart are always a formidable combination.", "Nelson Mandela"],
+    ["I am fundamentally an optimist. Part of being optimistic is keeping one's head pointed toward the sun, one's feet moving forward.", "Nelson Mandela"],
+    ["The greatest glory in living lies not in never falling, but in rising every time we fall.", "Ralph Waldo Emerson"],
+    ["Do not judge me by my successes, judge me by how many times I fell down and got back up again.", "Daily reminder"],
+    ["Keep your face to the sunshine and you cannot see a shadow.", "Helen Keller"],
+    ["Although the world is full of suffering, it is also full of the overcoming of it.", "Helen Keller"],
+    ["Alone we can do so little; together we can do so much.", "Helen Keller"],
+    ["Optimism is the faith that leads to achievement. Nothing can be done without hope and confidence.", "Helen Keller"],
+    ["Character cannot be developed in ease and quiet. Only through experience of trial and suffering can the soul be strengthened.", "Helen Keller"],
+    ["The best and most beautiful things in the world cannot be seen or even touched — they must be felt with the heart.", "Helen Keller"],
+    ["When one door of happiness closes, another opens.", "Helen Keller"],
+    ["Life is either a daring adventure or nothing at all.", "Helen Keller"],
+    ["The journey of a thousand miles begins with one step.", "Lao Tzu"],
+    ["Nature does not hurry, yet everything is accomplished.", "Daily reminder"],
+    ["He who conquers others is strong; he who conquers himself is mighty.", "Lao Tzu"],
+    ["Do the difficult things while they are easy and do the great things while they are small.", "Lao Tzu"],
+    ["Knowing others is intelligence; knowing yourself is true wisdom. Mastering others is strength; mastering yourself is true power.", "Lao Tzu"],
+    ["Be content with what you have; rejoice in the way things are. When you realize there is nothing lacking, the whole world belongs to you.", "Lao Tzu"],
+    ["Care about what other people think and you will always be their prisoner.", "Lao Tzu"],
+    ["Write it on your heart that every day is the best day in the year.", "Ralph Waldo Emerson"],
+    ["The only person you are destined to become is the person you decide to be.", "Ralph Waldo Emerson"],
+    ["Adopt the pace of nature: her secret is patience.", "Ralph Waldo Emerson"],
+    ["Do not go where the path may lead, go instead where there is no path and leave a trail.", "Daily reminder"],
+    ["Nothing great was ever achieved without enthusiasm.", "Ralph Waldo Emerson"],
+    ["Once you make a decision, the universe conspires to make it happen.", "Daily reminder"],
+    ["Finish each day and be done with it. You have done what you could.", "Ralph Waldo Emerson"],
+    ["The creation of a thousand forests is in one acorn.", "Ralph Waldo Emerson"],
+    ["For every minute you are angry you lose sixty seconds of happiness.", "Ralph Waldo Emerson"],
+    ["Do what you can, with what you have, where you are.", "Theodore Roosevelt"],
+    ["Believe you can and you're halfway there.", "Theodore Roosevelt"],
+    ["Keep your eyes on the stars, and your feet on the ground.", "Theodore Roosevelt"],
+    ["Nothing in the world is worth having or worth doing unless it means effort, pain, difficulty.", "Theodore Roosevelt"],
+    ["It is hard to fail, but it is worse never to have tried to succeed.", "Theodore Roosevelt"],
+    ["With self-discipline most anything is possible.", "Theodore Roosevelt"],
+    ["Twenty years from now you will be more disappointed by the things that you didn't do than by the ones you did do.", "Mark Twain"],
+    ["The two most important days in your life are the day you are born and the day you find out why.", "Daily reminder"],
+    ["Kindness is the language which the deaf can hear and the blind can see.", "Mark Twain"],
+    ["Keep away from people who try to belittle your ambitions. Small people always do that, but the really great make you feel that you, too, can become great.", "Mark Twain"],
+    ["Courage is resistance to fear, mastery of fear — not absence of fear.", "Mark Twain"],
+    ["Continuous improvement is better than delayed perfection.", "Daily reminder"],
+    ["The secret of getting ahead is getting started.", "Mark Twain"],
+    ["The man who moves a mountain begins by carrying away small stones.", "Confucius"],
+    ["The gem cannot be polished without friction, nor man perfected without trials.", "Confucius"],
+    ["Wherever you go, go with all your heart.", "Confucius"],
+    ["It is easy to hate and it is difficult to love. This is how the whole scheme of things works. All good things are difficult to achieve; and bad things are very easy to get.", "Confucius"],
+    ["Life is really simple, but we insist on making it complicated.", "Confucius"],
+    ["You gain strength, courage, and confidence by every experience in which you really stop to look fear in the face.", "Eleanor Roosevelt"],
+    ["The future belongs to those who believe in the beauty of their dreams.", "Eleanor Roosevelt"],
+    ["No one can make you feel inferior without your consent.", "Eleanor Roosevelt"],
+    ["Do one thing every day that scares you.", "Eleanor Roosevelt"],
+    ["You must do the things you think you cannot do.", "Eleanor Roosevelt"],
+    ["Learn from the mistakes of others. You can't live long enough to make them all yourself.", "Eleanor Roosevelt"],
+    ["Beautiful young people are accidents of nature, but beautiful old people are works of art.", "Eleanor Roosevelt"],
+    ["If you can't fly then run, if you can't run then walk, if you can't walk then crawl, but whatever you do you have to keep moving forward.", "Martin Luther King Jr."],
+    ["We must accept finite disappointment, but never lose infinite hope.", "Martin Luther King Jr."],
+    ["Faith is taking the first step even when you don't see the whole staircase.", "Martin Luther King Jr."],
+    ["The ultimate measure of a man is not where he stands in moments of comfort and convenience, but where he stands at times of challenge and controversy.", "Martin Luther King Jr."],
+    ["Darkness cannot drive out darkness; only light can do that. Hate cannot drive out hate; only love can do that.", "Martin Luther King Jr."],
+    ["Only in the darkness can you see the stars.", "Martin Luther King Jr."],
+    ["If I cannot do great things, I can do small things in a great way.", "Martin Luther King Jr."],
+    ["We must use time creatively, in the knowledge that the time is always ripe to do right.", "Martin Luther King Jr."],
+    ["It is not the strongest of the species that survives, nor the most intelligent, but the one most responsive to change.", "Leon C. Megginson"],
+    ["A champion is defined not by their wins but by how they can recover when they fall.", "Serena Williams"],
+    ["You can't put a limit on anything. The more you dream, the farther you get.", "Michael Phelps"],
+    ["It's not whether you get knocked down; it's whether you get up.", "Vince Lombardi"],
+    ["The harder the battle, the sweeter the victory.", "Les Brown"],
+    ["You have to expect things of yourself before you can do them.", "Michael Jordan"],
+    ["I've failed over and over and over again in my life, and that is why I succeed.", "Michael Jordan"],
+    ["Never let the fear of striking out keep you from playing the game.", "Babe Ruth"],
+    ["You miss 100% of the shots you don't take.", "Wayne Gretzky"],
+    ["Set your goals high, and don't stop till you get there.", "Bo Jackson"],
+    ["It is not the size of a man but the size of his heart that matters.", "Evander Holyfield"],
+    ["Don't be afraid of failure. This is the way to succeed.", "LeBron James"],
+    ["Strength does not come from winning. Your struggles develop your strengths.", "Arnold Schwarzenegger"],
+    ["The last three or four reps is what makes the muscle grow. This area of pain divides a champion from someone who is not a champion.", "Arnold Schwarzenegger"],
+    ["The greatest discovery of all time is that a person can change his future by merely changing his attitude.", "Daily reminder"],
+    ["Turn your wounds into wisdom.", "Oprah Winfrey"],
+    ["The biggest adventure you can take is to live the life of your dreams.", "Oprah Winfrey"],
+    ["Where there is no struggle, there is no strength.", "Oprah Winfrey"],
+    ["You become what you believe.", "Oprah Winfrey"],
+    ["Doing the best at this moment puts you in the best place for the next moment.", "Oprah Winfrey"],
+    ["Real integrity is doing the right thing, knowing that nobody's going to know whether you did it or not.", "Oprah Winfrey"],
+    ["Nothing is impossible to those who will try.", "Alexander the Great"],
+    ["It is during our darkest moments that we must focus to see the light.", "Aristotle"],
+    ["Patience is bitter, but its fruit is sweet.", "Aristotle"],
+    ["We are what we repeatedly do. Excellence, then, is not an act, but a habit.", "Will Durant"],
+    ["Happiness depends upon ourselves.", "Aristotle"],
+    ["Knowing yourself is the beginning of all wisdom.", "Aristotle"],
+    ["No man is free who is not master of himself.", "Epictetus"],
+    ["First say to yourself what you would be; and then do what you have to do.", "Epictetus"],
+    ["It's not what happens to you, but how you react to it that matters.", "Epictetus"],
+    ["Make the best use of what is in your power, and take the rest as it happens.", "Epictetus"],
+    ["He is a wise man who does not grieve for the things which he has not, but rejoices for those which he has.", "Epictetus"],
+    ["Freedom is the only worthy goal in life. It is won by disregarding things that lie beyond our control.", "Epictetus"],
+    ["Don't explain your philosophy. Embody it.", "Epictetus"],
+    ["Difficulties are things that show what men are.", "Epictetus"],
+    ["Happiness is not something ready made. It comes from your own actions.", "Dalai Lama"],
+    ["The purpose of our lives is to be happy.", "Dalai Lama"],
+    ["Choose to be optimistic, it feels better.", "Dalai Lama"],
+    ["Remember that not getting what you want is sometimes a wonderful stroke of luck.", "Dalai Lama"],
+    ["Be kind whenever possible. It is always possible.", "Daily reminder"],
+    ["If you want others to be happy, practice compassion. If you want to be happy, practice compassion.", "Dalai Lama"],
+    ["The present moment is the only moment available to us, and it is the door to all moments.", "Thich Nhat Hanh"],
+    ["Smile, breathe, and go slowly.", "Thich Nhat Hanh"],
+    ["Walk as if you are kissing the Earth with your feet.", "Thich Nhat Hanh"],
+    ["The seed of suffering in you may be strong, but don't wait until you have no more suffering before allowing yourself to be happy.", "Thich Nhat Hanh"],
+    ["Feelings come and go like clouds in a windy sky. Conscious breathing is my anchor.", "Thich Nhat Hanh"],
+    ["Drink your tea slowly and reverently, as if it is the axis on which the world earth revolves.", "Thich Nhat Hanh"],
+    ["Where there is hope, there is life. It fills us with fresh courage and makes us strong again.", "Anne Frank"],
+    ["How wonderful it is that nobody need wait a single moment before starting to improve the world.", "Anne Frank"],
+    ["Whoever is happy will make others happy too.", "Anne Frank"],
+    ["No one has ever become poor by giving.", "Anne Frank"],
+    ["Think of all the beauty still left around you and be happy.", "Anne Frank"],
+    ["Parents can only give good advice or put them on the right paths, but the final forming of a person's character lies in their own hands.", "Anne Frank"],
+    ["Great things are done by a series of small things brought together.", "Vincent van Gogh"],
+    ["If you hear a voice within you say 'you cannot paint,' then by all means paint, and that voice will be silenced.", "Vincent van Gogh"],
+    ["I am seeking, I am striving, I am in it with all my heart.", "Vincent van Gogh"],
+    ["What would life be if we had no courage to attempt anything?", "Vincent van Gogh"],
+    ["Normality is a paved road: it's comfortable to walk, but no flowers grow on it.", "Vincent van Gogh"],
+    ["I know nothing with any certainty, but the sight of the stars makes me dream.", "Vincent van Gogh"],
+    ["Whether you think you can or you think you can't, you're right.", "Daily reminder"],
+    ["Coming together is a beginning, staying together is progress, and working together is success.", "Henry Ford"],
+    ["Failure is simply the opportunity to begin again, this time more intelligently.", "Henry Ford"],
+    ["Anyone who stops learning is old, whether at twenty or eighty. Anyone who keeps learning stays young.", "Henry Ford"],
+    ["Quality means doing it right when no one is looking.", "Henry Ford"],
+    ["Well done is better than well said.", "Benjamin Franklin"],
+    ["Energy and persistence conquer all things.", "Benjamin Franklin"],
+    ["By failing to prepare, you are preparing to fail.", "Benjamin Franklin"],
+    ["Lost time is never found again.", "Benjamin Franklin"],
+    ["An investment in knowledge pays the best interest.", "Benjamin Franklin"],
+    ["Hide not your talents. They for use were made. What's a sundial in the shade?", "Benjamin Franklin"],
+    ["Without continual growth and progress, such words as improvement, achievement, and success have no meaning.", "Benjamin Franklin"],
+    ["Keep your face always toward the sunshine — and shadows will fall behind you.", "Walt Whitman"],
+    ["Keep a green tree in your heart and perhaps a singing bird will come.", "Chinese proverb"],
+    ["You cannot swim for new horizons until you have courage to lose sight of the shore.", "Daily reminder"],
+    ["The world breaks everyone, and afterward, many are strong at the broken places.", "Ernest Hemingway"],
+    ["Courage is grace under pressure.", "Ernest Hemingway"],
+    ["There is nothing noble in being superior to your fellow man; true nobility is being superior to your former self.", "Daily reminder"],
+    ["We must be willing to let go of the life we planned so as to have the life that is waiting for us.", "Joseph Campbell"],
+    ["The cave you fear to enter holds the treasure you seek.", "Joseph Campbell"],
+    ["Follow your bliss and the universe will open doors where there were only walls.", "Joseph Campbell"],
+    ["You have brains in your head. You have feet in your shoes. You can steer yourself any direction you choose.", "Dr. Seuss"],
+    ["Today you are You, that is truer than true. There is no one alive who is Youer than You.", "Dr. Seuss"],
+    ["Don't cry because it's over, smile because it happened.", "Daily reminder"],
+    ["Why fit in when you were born to stand out?", "Daily reminder"],
+    ["Sometimes you will never know the value of a moment until it becomes a memory.", "Dr. Seuss"],
+    ["Be who you are and say what you feel, because those who mind don't matter, and those who matter don't mind.", "Daily reminder"],
+    ["The wound is the place where the Light enters you.", "Rumi"],
+    ["Yesterday I was clever, so I wanted to change the world. Today I am wise, so I am changing myself.", "Daily reminder"],
+    ["What you seek is seeking you.", "Rumi"],
+    ["Let yourself be silently drawn by the strange pull of what you really love. It will not lead you astray.", "Rumi"],
+    ["Raise your words, not voice. It is rain that grows flowers, not thunder.", "Daily reminder"],
+    ["The garden of the world has no limits, except in your mind.", "Rumi"],
+    ["Try to accept the changing seasons of your soul.", "Rumi"],
+    ["Knowing is not enough; we must apply. Willing is not enough; we must do.", "Johann Wolfgang von Goethe"],
+    ["Whatever you can do or dream you can, begin it. Boldness has genius, power and magic in it.", "Johann Wolfgang von Goethe"],
+    ["One ought, every day at least, to hear a little song, read a good poem, see a fine picture.", "Johann Wolfgang von Goethe"],
+    ["A man sees in the world what he carries in his heart.", "Johann Wolfgang von Goethe"],
+    ["Treat people as if they were what they ought to be, and you help them to become what they are capable of being.", "Johann Wolfgang von Goethe"],
+    ["Magic is believing in yourself, if you can do that, you can make anything happen.", "Daily reminder"],
+    ["If you want to lift yourself up, lift up someone else.", "Booker T. Washington"],
+    ["Success is to be measured not so much by the position that one has reached in life as by the obstacles which he has overcome.", "Booker T. Washington"],
+    ["I will prepare and some day my chance will come.", "Abraham Lincoln"],
+    ["The best way to predict your future is to create it.", "Peter Drucker"],
+    ["That some achieve great success, is proof to all that others can achieve it as well.", "Abraham Lincoln"],
+    ["Always bear in mind that your own resolution to succeed is more important than any other.", "Abraham Lincoln"],
+    ["Determine that the thing can and shall be done, and then we shall find the way.", "Abraham Lincoln"],
+    ["Leave nothing for tomorrow which can be done today.", "Abraham Lincoln"],
+    ["Your time is limited, so don't waste it living someone else's life.", "Steve Jobs"],
+    ["Stay hungry, stay foolish.", "Steve Jobs"],
+    ["The people who are crazy enough to think they can change the world are the ones who do.", "Steve Jobs"],
+    ["Innovation distinguishes between a leader and a follower.", "Steve Jobs"],
+    ["It does not do to dwell on dreams and forget to live.", "J.K. Rowling"],
+    ["It is our choices that show what we truly are, far more than our abilities.", "J.K. Rowling"],
+    ["Happiness can be found even in the darkest of times, if one only remembers to turn on the light.", "J.K. Rowling"],
+    ["We've all got both light and dark inside us. What matters is the part we choose to act on.", "J.K. Rowling"],
+    ["Numbing the pain for a while will make it worse when you finally feel it.", "J.K. Rowling"],
+    ["Even the darkest night will end and the sun will rise.", "Victor Hugo"],
+    ["Have courage for the great sorrows of life and patience for the small ones.", "Victor Hugo"],
+    ["He who every morning plans the transactions of the day and follows out that plan, carries a thread that will guide him through the labyrinth of the most busy life.", "Victor Hugo"],
+    ["To love another person is to see the face of God.", "Victor Hugo"],
+    ["Laughter is the sun that drives winter from the human face.", "Victor Hugo"],
+    ["Perseverance, secret of all triumphs.", "Victor Hugo"],
+    ["You must be the change you wish to see in the world.", "Daily reminder"],
+    ["The future depends on what you do today.", "Mahatma Gandhi"],
+    ["Strength does not come from physical capacity. It comes from an indomitable will.", "Mahatma Gandhi"],
+    ["Live as if you were to die tomorrow. Learn as if you were to live forever.", "Daily reminder"],
+    ["In a gentle way, you can shake the world.", "Mahatma Gandhi"],
+    ["The best way to find yourself is to lose yourself in the service of others.", "Mahatma Gandhi"],
+    ["A man is but the product of his thoughts. What he thinks, he becomes.", "Mahatma Gandhi"],
+    ["An ounce of practice is worth more than tons of preaching.", "Mahatma Gandhi"],
+    ["Success is stumbling from failure to failure with no loss of enthusiasm.", "Daily reminder"],
+    ["If you're going through hell, keep going.", "Daily reminder"],
+    ["Attitude is a little thing that makes a big difference.", "Daily reminder"],
+    ["Continuous effort — not strength or intelligence — is the key to unlocking our potential.", "Winston S. Churchill"],
+    ["Kites rise highest against the wind, not with it.", "Winston S. Churchill"],
+    ["Out of intense complexities, intense simplicities emerge.", "Winston S. Churchill"],
+    ["Never, never, never give up.", "Winston S. Churchill"],
+    ["You are never too old to set another goal or to dream a new dream.", "C.S. Lewis"],
+    ["There are far, far better things ahead than any we leave behind.", "C.S. Lewis"],
+    ["You can't go back and change the beginning, but you can start where you are and change the ending.", "Daily reminder"],
+    ["Courage is not simply one of the virtues, but the form of every virtue at the testing point.", "C.S. Lewis"],
+    ["Relying on God has to begin all over again every day as if nothing had yet been done.", "C.S. Lewis"],
+    ["We are what we believe we are.", "C.S. Lewis"],
+    ["Act as if what you do makes a difference. It does.", "William James"],
+    ["The greatest discovery of my generation is that a human being can alter his life by altering his attitudes.", "William James"],
+    ["Believe that life is worth living and your belief will help create the fact.", "William James"],
+    ["The art of being wise is the art of knowing what to overlook.", "William James"],
+    ["Great works are performed not by strength, but by perseverance.", "Samuel Johnson"],
+    ["Nothing will ever be attempted if all possible objections must first be overcome.", "Samuel Johnson"],
+    ["Hope is itself a species of happiness, and perhaps the chief happiness which this world affords.", "Samuel Johnson"],
+    ["Life isn't about waiting for the storm to pass. It's about learning to dance in the rain.", "Vivian Greene"],
+    ["A smooth sea never made a skilled sailor.", "Franklin D. Roosevelt"],
+    ["The only limit to our realization of tomorrow will be our doubts of today.", "Franklin D. Roosevelt"],
+    ["When you reach the end of your rope, tie a knot in it and hang on.", "Franklin D. Roosevelt"],
+    ["Happiness lies in the joy of achievement and the thrill of creative effort.", "Franklin D. Roosevelt"],
+    ["The only thing we have to fear is fear itself.", "Franklin D. Roosevelt"],
+    ["If you want to go fast, go alone. If you want to go far, go together.", "African proverb"],
+    ["Smooth seas do not make skillful sailors.", "African proverb"],
+    ["However long the night, the dawn will break.", "African proverb"],
+    ["Rain does not fall on one roof alone.", "African proverb"],
+    ["Do not look where you fell, but where you slipped.", "African proverb"],
+    ["The sun does not forget a village just because it is small.", "African proverb"],
+    ["Little by little, a little becomes a lot.", "Tanzanian proverb"],
+    ["When spider webs unite, they can tie up a lion.", "Ethiopian proverb"],
+    ["Be not afraid of growing slowly, be afraid only of standing still.", "Chinese proverb"],
+    ["A gem cannot be polished without friction.", "Chinese proverb"],
+    ["Teachers open the door, but you must enter by yourself.", "Chinese proverb"],
+    ["Vision without action is a daydream. Action without vision is a nightmare.", "Japanese proverb"],
+    ["One kind word can warm three winter months.", "Japanese proverb"],
+    ["Hope is being able to see that there is light despite all of the darkness.", "Desmond Tutu"],
+    ["Do your little bit of good where you are; it's those little bits of good put together that overwhelm the world.", "Desmond Tutu"],
+    ["My humanity is bound up in yours, for we can only be human together.", "Desmond Tutu"],
+    ["Forgiveness says you are given another chance to make a new beginning.", "Desmond Tutu"],
+    ["Don't be pushed around by the fears in your mind. Be led by the dreams in your heart.", "Roy T. Bennett"],
+    ["Be thankful for what you have; you'll end up having more.", "Oprah Winfrey"],
+    ["The only way to achieve the impossible is to believe it is possible.", "Daily reminder"],
+    ["Life is 10% what happens to you and 90% how you react to it.", "Charles R. Swindoll"],
+    ["Attitude is a choice. Happiness is a choice. Optimism is a choice. Kindness is a choice.", "Roy T. Bennett"],
+    ["You are braver than you believe, stronger than you seem, and smarter than you think.", "A.A. Milne"],
+    ["As soon as I saw you, I knew a grand adventure was about to happen.", "A.A. Milne"],
+    ["Sometimes the smallest things take up the most room in your heart.", "A.A. Milne"],
+    ["Just for today, I will try to live through this day only.", "Recovery reminder"],
+    ["Just for today, I will be happy and grateful for this day.", "Recovery reminder"],
+    ["Just for today, I will not be afraid to ask for help.", "Recovery reminder"],
+    ["Just for today, I will take care of my mind, my body, and my spirit.", "Recovery reminder"],
+    ["Just for today, I will do one thing that moves me forward.", "Recovery reminder"],
+    ["Just for today, I will be gentle with myself.", "Recovery reminder"],
+    ["Just for today, I will remember why I started.", "Recovery reminder"],
+    ["One day at a time, one hour if needed, one breath if that's all I have.", "Recovery reminder"],
+    ["You don't have to see the whole staircase, just take the next step.", "Recovery reminder"],
+    ["Asking for help is not weakness. It is how strong people keep going.", "Recovery reminder"],
+    ["A setback is not the end of your story.", "Recovery reminder"],
+    ["You are not behind. You are exactly where today's work begins.", "Recovery reminder"],
+    ["Healing is not linear, and that is okay.", "Recovery reminder"],
+    ["Rest if you must, but don't quit.", "Recovery reminder"],
+    ["The hardest step was walking through the door. You already took it.", "Recovery reminder"],
+    ["Your future self is already thanking you for today.", "Recovery reminder"],
+    ["Small wins still count.", "Recovery reminder"],
+    ["You can begin again at any moment.", "Recovery reminder"],
+    ["Be proud of how far you've come, and hopeful for where you're going.", "Recovery reminder"],
+    ["Today, choose the next right thing.", "Recovery reminder"],
+    ["Feelings are visitors. Let them come and let them go.", "Recovery reminder"],
+    ["You are allowed to be a work in progress.", "Recovery reminder"],
+    ["Courage is showing up again tomorrow.", "Recovery reminder"],
+    ["The days are long, but the years are built one day at a time.", "Recovery reminder"],
+    ["You have survived every hard day so far.", "Recovery reminder"],
+    ["Stay for the people who love you, and stay for yourself.", "Recovery reminder"],
+    ["Hope is a practice, not just a feeling.", "Recovery reminder"],
+    ["What you do today can change the direction of your life.", "Recovery reminder"],
+    ["There is strength in starting over with a clearer heart.", "Recovery reminder"],
+    ["You don't need a perfect day. You need an honest one.", "Recovery reminder"],
+    ["Keep the promises you make to yourself today.", "Recovery reminder"],
+    ["Let today be lighter than yesterday, even by a little.", "Recovery reminder"],
+    ["Your story is still being written.", "Recovery reminder"],
+    ["Breathe in courage. Breathe out what you cannot carry.", "Recovery reminder"],
+    ["You are more than the hardest chapter of your life.", "Recovery reminder"],
+    ["Every sober morning is a quiet victory.", "Recovery reminder"],
+    ["Don't compare your chapter two with someone else's chapter twenty.", "Recovery reminder"],
+    ["The person you are becoming is worth the patience.", "Recovery reminder"],
+    ["Hold on. Better days are built, not found.", "Recovery reminder"],
+    ["You can do hard things, Pinny.", "Recovery reminder"],
+    ["Choose progress over pressure.", "Recovery reminder"],
+    ["A calm mind is a strong mind.", "Recovery reminder"],
+    ["Give yourself the same kindness you would give a friend.", "Recovery reminder"],
+    ["Today counts, even if it feels ordinary.", "Recovery reminder"],
+    ["You are building a life you don't have to escape from.", "Recovery reminder"],
+    ["One good choice can lead to another.", "Recovery reminder"],
+    ["Let go of yesterday's weight. Carry only today.", "Recovery reminder"],
+    ["You are worthy of a healthy, peaceful life.", "Recovery reminder"],
+    ["Keep showing up. That's the whole secret.", "Recovery reminder"],
+    ["The light at the end of the tunnel is closer than it feels.", "Recovery reminder"],
+    ["Your effort today is planting something good.", "Recovery reminder"],
+    ["Be patient. Good roots grow in the dark.", "Recovery reminder"],
+    ["You can be tired and still be brave.", "Recovery reminder"],
+    ["Notice one good thing before the day ends.", "Recovery reminder"],
+    ["Strength grows quietly, day by day.", "Recovery reminder"],
+    ["You have a right to start fresh.", "Recovery reminder"],
+    ["Don't give up on a bad day. Tomorrow gets a vote too.", "Recovery reminder"],
+    ["The next right choice is always available.", "Recovery reminder"],
+    ["You are not your worst moment.", "Recovery reminder"],
+    ["Make today a day your future self will respect.", "Recovery reminder"],
+    ["Slow progress is still progress.", "Recovery reminder"],
+    ["Peace begins with the next breath.", "Recovery reminder"],
+    ["You are capable of more than the fear tells you.", "Recovery reminder"],
+    ["Keep your heart open and your goals simple.", "Recovery reminder"],
+    ["Every day here is a brick in a stronger foundation.", "Recovery reminder"],
+    ["You deserve the life you are working toward.", "Recovery reminder"],
+    ["Let hope be louder than doubt today.", "Recovery reminder"],
+    ["You've got this, Pinny. One day at a time.", "Recovery reminder"],
+    ["Trust the process, even on the quiet days.", "Recovery reminder"],
+    ["A new morning is a new chance to be proud of yourself.", "Recovery reminder"],
+    ["Your courage is showing, even when you don't feel it.", "Recovery reminder"],
+    ["Stay steady. The work you're doing matters.", "Recovery reminder"],
+    ["Choose the life that lets you look in the mirror with peace.", "Recovery reminder"],
+    ["You don't have to carry tomorrow. Just carry today.", "Recovery reminder"],
+    ["Healing begins when you decide you are worth healing.", "Recovery reminder"],
+    ["Be where your feet are. This moment is enough.", "Recovery reminder"],
+    ["Good things take time, and you are giving them time.", "Recovery reminder"],
+    ["The strongest people ask for help and then use it.", "Recovery reminder"],
+    ["Keep your eyes on who you are becoming.", "Recovery reminder"],
+    ["You are writing a comeback, not an ending.", "Recovery reminder"],
+    ["Let today be proof that change is possible.", "Recovery reminder"],
   ];
   let quoteOffset = 0;
   function showQuote() {
@@ -651,6 +1240,7 @@
   function render() {
     const s = compute();
     $('dayNum').textContent = s.beforeEntry ? '0' : s.dayNum;
+    $('dayNumSide').textContent = s.beforeEntry ? '0' : s.dayNum;
     const frac = s.completed / 90;
     $('ringFg').style.strokeDashoffset = (RING_C * (1 - frac)).toFixed(2);
     $('pctDone').textContent = Math.round(frac * 100) + '% complete';
@@ -931,7 +1521,7 @@
     });
 
     ctx.fillStyle = text; ctx.font = '600 36px ' + F;
-    ctx.fillText('Lexington Recovery Center', W / 2, 1250);
+    ctx.fillText('Lexington Center for Recovery, Inc.', W / 2, 1250);
     ctx.fillStyle = muted; ctx.font = '500 30px ' + F;
     ctx.fillText('3rd Floor, Garnet Health Medical Center \u00B7 Harris, NY', W / 2, 1296);
     return new Promise((res) => c.toBlob(res, 'image/png'));
@@ -961,8 +1551,238 @@
     } catch (e) { status.textContent = 'Could not create the card.'; }
   });
 
+
+  /* ---------- Live clock ---------- */
+  function updateClock() {
+    const d = new Date();
+    $('clockTime').textContent = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    $('clockDate').textContent = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  }
+
+  /* ---------- Daily schedule ---------- */
+  // Times are minutes from midnight. [start, end|null, activity, note?]
+  const MEDS_NOTE = '7:30 Reint. · 8:00 MAT · 8:30 All others';
+  const WEEKDAY = [
+    [405, null, 'Wakeup'],
+    [420, 480, 'Breakfast'],
+    [450, 540, 'Morning Meds', MEDS_NOTE],
+    [510, 570, 'Unit/Room Chores'],
+    [570, null, 'Comm Mtg'],
+    [630, null, 'Group'],
+    [720, null, 'Lunch'],
+    [780, null, 'Meds'],
+    [825, null, 'Group'],
+    [900, null, 'Group'],
+    [960, 1020, 'Structured Rec Time'],
+    [1020, 1080, 'Dinner'],
+    [1095, 1155, 'Evening Mtg. / Wind Down'],
+    [1170, 1230, 'Evening Meds'],
+    [1230, 1260, 'Snacks'],
+    [1350, null, 'Rooms / Lights Out']
+  ];
+  const cloneDay = (d) => d.map((x) => x.slice());
+  const WEDNESDAY = cloneDay(WEEKDAY); WEDNESDAY[8][2] = 'Unit Chores & Cleaning / Case Conference';
+  const FRIDAY = cloneDay(WEEKDAY); FRIDAY[9][2] = 'Group / Room Cleaning'; FRIDAY[15][0] = 1410;
+  const SUNDAY = [
+    [450, 540, 'Morning Meds', MEDS_NOTE],
+    [720, null, 'Brunch'],
+    [720, 960, 'Phones'],
+    [780, null, 'Meds'],
+    [780, 960, 'Visits'],
+    [1020, 1080, 'Dinner'],
+    [1095, 1155, 'Optional Game Night'],
+    [1170, 1230, 'Evening Meds'],
+    [1230, 1260, 'Snacks'],
+    [1350, null, 'Rooms / Lights Out']
+  ];
+  const SATURDAY = [
+    [450, 540, 'Morning Meds', MEDS_NOTE],
+    [570, null, 'Comm Mtg'],
+    [720, null, 'Brunch'],
+    [720, 960, 'Phones'],
+    [780, null, 'Meds'],
+    [780, 900, 'Optional Menu Prep'],
+    [780, 960, 'Visits'],
+    [1020, 1080, 'Dinner'],
+    [1170, 1230, 'Evening Meds'],
+    [1230, 1260, 'Snacks'],
+    [1410, null, 'Rooms / Lights Out']
+  ];
+  // Indexed by JS getDay(): 0 = Sunday
+  const SCHEDULE = [SUNDAY, WEEKDAY, WEEKDAY, WEDNESDAY, WEEKDAY, FRIDAY, SATURDAY];
+  const DAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const DAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  let schedDay = new Date().getDay();
+  let schedPinned = false; // user picked a day manually
+
+  function fmtMin(m) {
+    let h = Math.floor(m / 60), mm = m % 60;
+    const ap = h >= 12 ? 'pm' : 'am';
+    h = h % 12; if (h === 0) h = 12;
+    return h + ':' + String(mm).padStart(2, '0') + ap;
+  }
+  function fmtRange(it) { return fmtMin(it[0]) + (it[1] != null ? '–' + fmtMin(it[1]) : ''); }
+
+  const tabsEl = $('dayTabs');
+  DAY_SHORT.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'day-tab'; b.dataset.day = i; b.textContent = d;
+    b.setAttribute('role', 'tab'); b.setAttribute('aria-label', DAY_LONG[i]);
+    tabsEl.appendChild(b);
+  });
+  tabsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.day-tab');
+    if (!b) return;
+    schedDay = Number(b.dataset.day);
+    schedPinned = schedDay !== new Date().getDay();
+    renderSchedule();
+  });
+
+  function renderSchedule() {
+    const now = new Date();
+    const today = now.getDay();
+    if (!schedPinned) schedDay = today;
+    const isToday = schedDay === today;
+    const items = SCHEDULE[schedDay];
+    const nowMin = now.getHours() * 60 + now.getMinutes();
+
+    tabsEl.querySelectorAll('.day-tab').forEach((b) => {
+      const i = Number(b.dataset.day);
+      b.classList.toggle('on', i === schedDay);
+      b.classList.toggle('is-today', i === today);
+      b.setAttribute('aria-selected', i === schedDay ? 'true' : 'false');
+    });
+    $('schedDayLabel').textContent = isToday ? 'Today · ' + DAY_LONG[schedDay] : DAY_LONG[schedDay];
+
+    // Determine state of each item
+    const starts = [...new Set(items.map((it) => it[0]))].sort((a, b) => a - b);
+    const nextStart = starts.find((t) => t > nowMin);
+    const state = items.map((it) => {
+      if (!isToday) return '';
+      if (it[1] != null) {
+        if (nowMin >= it[0] && nowMin < it[1]) return 'now';
+        if (nowMin >= it[1]) return 'past';
+      } else {
+        if (nowMin >= it[0]) {
+          // point-in-time item: current until the next distinct start time (or 60 min if last)
+          const following = starts.find((t) => t > it[0]);
+          const until = following != null ? following : it[0] + 60;
+          if (nowMin < until) return 'now';
+          return 'past';
+        }
+      }
+      if (nextStart != null && it[0] === nextStart) return 'next';
+      return '';
+    });
+
+    const strip = $('nowStrip');
+    if (isToday) {
+      strip.hidden = false;
+      const nowItems = items.filter((_, i) => state[i] === 'now');
+      const nextItems = items.filter((_, i) => state[i] === 'next');
+      const minsUntil = nextStart != null ? nextStart - nowMin : null;
+      $('nsNow').innerHTML = nowItems.length
+        ? nowItems.map((it) => escapeHtml(it[2])).join(' · ') + '<small>' + nowItems.map(fmtRange).filter((v, i, a) => a.indexOf(v) === i).join(' · ') + '</small>'
+        : (nowMin < items[0][0] ? 'Free time before ' + escapeHtml(items[0][2]) : 'Free time') ;
+      $('nsNext').innerHTML = nextItems.length
+        ? escapeHtml(nextItems.map((it) => it[2]).join(' · ')) + '<small>' + fmtMin(nextStart) + (minsUntil != null ? ' · in ' + (minsUntil >= 60 ? Math.floor(minsUntil / 60) + 'h ' + (minsUntil % 60) + 'm' : minsUntil + ' min') : '') + '</small>'
+        : 'All done for today<small>Rest well</small>';
+    } else {
+      strip.hidden = true;
+    }
+
+    const list = $('schedList');
+    list.innerHTML = '';
+    items.forEach((it, i) => {
+      const li = document.createElement('li');
+      li.className = 'sched-row' + (state[i] ? ' ' + state[i] : '');
+      const t = document.createElement('span'); t.className = 'sched-time'; t.textContent = fmtRange(it);
+      const a = document.createElement('span'); a.className = 'sched-act'; a.textContent = it[2];
+      if (it[3]) { const n = document.createElement('span'); n.className = 'sched-note'; n.textContent = it[3]; a.appendChild(document.createElement('br')); a.appendChild(n); }
+      const b = document.createElement('span');
+      if (state[i] === 'now' || state[i] === 'next') { b.className = 'sched-badge'; b.textContent = state[i] === 'now' ? 'NOW' : 'UP NEXT'; }
+      li.appendChild(t); li.appendChild(a); li.appendChild(b);
+      list.appendChild(li);
+    });
+  }
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+
+  /* ---------- Weather (Open-Meteo, Harris NY) ---------- */
+  const WX_URL = 'https://api.open-meteo.com/v1/forecast?latitude=41.7204&longitude=-74.7146&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=5';
+  const WX_KEY = 'rehab-weather-v1';
+  function wmo(code) {
+    if (code === 0) return ['☀️', 'Clear sky'];
+    if (code === 1) return ['🌤️', 'Mainly clear'];
+    if (code === 2) return ['⛅', 'Partly cloudy'];
+    if (code === 3) return ['☁️', 'Overcast'];
+    if (code === 45 || code === 48) return ['🌫️', 'Fog'];
+    if (code >= 51 && code <= 57) return ['🌦️', 'Drizzle'];
+    if (code >= 61 && code <= 67) return ['🌧️', code >= 66 ? 'Freezing rain' : 'Rain'];
+    if (code >= 71 && code <= 77) return ['🌨️', 'Snow'];
+    if (code >= 80 && code <= 82) return ['🌧️', 'Rain showers'];
+    if (code === 85 || code === 86) return ['🌨️', 'Snow showers'];
+    if (code >= 95) return ['⛈️', 'Thunderstorm'];
+    return ['🌡️', 'Weather'];
+  }
+  function renderWeather(data, savedAt) {
+    if (!data || !data.current || !data.daily) return;
+    const c = data.current;
+    const [icon, label] = wmo(c.weather_code);
+    $('wxIcon').textContent = icon;
+    $('wxTemp').textContent = Math.round(c.temperature_2m) + '°';
+    $('wxLabel').textContent = label;
+    $('wxSub').textContent = 'Feels like ' + Math.round(c.apparent_temperature) + '° · Wind ' + Math.round(c.wind_speed_10m) + ' mph · Humidity ' + Math.round(c.relative_humidity_2m) + '%';
+    const days = $('wxDays');
+    days.innerHTML = '';
+    const todayKey = ymd(new Date());
+    (data.daily.time || []).slice(0, 5).forEach((iso, i) => {
+      const [y, m, d] = iso.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const [ic] = wmo(data.daily.weather_code[i]);
+      const el = document.createElement('div');
+      el.className = 'wx-day' + (iso === todayKey ? ' today' : '');
+      const pp = data.daily.precipitation_probability_max ? data.daily.precipitation_probability_max[i] : null;
+      el.innerHTML = '<div class="wx-dn">' + (iso === todayKey ? 'Today' : dt.toLocaleDateString('en-US', { weekday: 'short' })) + '</div>'
+        + '<div class="wx-di">' + ic + '</div>'
+        + '<div class="wx-hl">' + Math.round(data.daily.temperature_2m_max[i]) + '° <span>' + Math.round(data.daily.temperature_2m_min[i]) + '°</span></div>'
+        + '<div class="wx-pp">' + (pp != null ? '💧 ' + pp + '%' : '') + '</div>';
+      days.appendChild(el);
+    });
+    if (savedAt) {
+      const t = new Date(savedAt);
+      const stale = Date.now() - savedAt > 45 * 60000;
+      $('wxUpdated').textContent = (stale ? 'Last updated ' : 'Updated ') + t.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    }
+  }
+  async function loadWeather() {
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(WX_KEY) || 'null'); } catch (e) {}
+    if (cached && cached.data) renderWeather(cached.data, cached.savedAt);
+    try {
+      const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
+      const res = await fetch(WX_URL, ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' });
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const savedAt = Date.now();
+      renderWeather(data, savedAt);
+      try { localStorage.setItem(WX_KEY, JSON.stringify({ data, savedAt })); } catch (e) {}
+    } catch (e) {
+      if (!(cached && cached.data)) {
+        $('wxLabel').textContent = 'Weather unavailable';
+        $('wxSub').textContent = 'Will retry automatically';
+      }
+    }
+  }
+
   /* ---------- Start ---------- */
   render();
+  updateClock();
+  renderSchedule();
+  loadWeather();
+  setInterval(() => { updateClock(); renderSchedule(); }, 30000);
+  setInterval(loadWeather, 15 * 60000);
   showQuote();
   renderCheckins();
   renderJournal();

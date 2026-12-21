@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rehab-countdown-v2';
+const CACHE_NAME = 'rehab-countdown-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const ASSETS = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',
-  './icons/favicon-32.png'
+  './icons/favicon-32.png',
+  './icons/lexington-logo.svg'
 ];
 
 self.addEventListener('install', (event) => {
