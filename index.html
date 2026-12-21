@@ -1,327 +1,983 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="teal">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Rehab Countdown</title>
-<meta name="description" content="Countdown for rehab stay — 60-day hope and 90-day program">
-<meta name="theme-color" content="#0f1419">
+<title>Rehab Countdown · Hey Pinny</title>
+<meta name="description" content="Pinny's rehab countdown at Lexington Recovery Center — 60-day hope and 90-day full program">
+<meta name="theme-color" content="#0b1622" id="themeColorMeta">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Rehab CD">
-<link rel="apple-touch-icon" href="icons/icon-512.jpg">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #0f1419;
-    --card: rgba(255,255,255,0.06);
-    --border: rgba(255,255,255,0.12);
-    --text: #f0f4f8;
-    --muted: #8b9bb4;
+  :root, [data-theme="teal"] {
+    --bg: #0b1622;
+    --bg2: #12263a;
+    --card: rgba(255,255,255,0.055);
+    --card-solid: #12202f;
+    --border: rgba(255,255,255,0.10);
+    --text: #eef4f8;
+    --muted: #8fa3b8;
     --accent: #2dd4bf;
-    --accent-soft: rgba(45,212,191,0.15);
-    --hope: #34d399;
-    --early: #60a5fa;
-    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+    --accent2: #5eead4;
+    --accent-soft: rgba(45,212,191,0.16);
+    --hope: #60a5fa;
+    --hope-soft: rgba(96,165,250,0.16);
+    --gold: #f5c45c;
+    --gold-soft: rgba(245,196,92,0.18);
+    --tile: rgba(255,255,255,0.07);
+    --track: rgba(255,255,255,0.08);
+    --input: rgba(255,255,255,0.06);
+    --shadow: 0 10px 30px rgba(0,0,0,0.28);
+    --danger: #f87171;
+    color-scheme: dark;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  [data-theme="sunrise"] {
+    --bg: #1a1116;
+    --bg2: #3a1f24;
+    --card: rgba(255,236,220,0.06);
+    --card-solid: #261820;
+    --border: rgba(255,220,200,0.12);
+    --text: #fdf3ec;
+    --muted: #c2a59c;
+    --accent: #fb923c;
+    --accent2: #fdba74;
+    --accent-soft: rgba(251,146,60,0.18);
+    --hope: #f472b6;
+    --hope-soft: rgba(244,114,182,0.16);
+    --gold: #fcd34d;
+    --gold-soft: rgba(252,211,77,0.18);
+    --tile: rgba(255,236,220,0.08);
+    --track: rgba(255,236,220,0.09);
+    --input: rgba(255,236,220,0.06);
+    --shadow: 0 10px 30px rgba(0,0,0,0.32);
+    --danger: #f87171;
+    color-scheme: dark;
+  }
+  [data-theme="light"] {
+    --bg: #f4f7f8;
+    --bg2: #e3f1ef;
+    --card: #ffffff;
+    --card-solid: #ffffff;
+    --border: rgba(15,40,60,0.09);
+    --text: #14212e;
+    --muted: #5f7184;
+    --accent: #0d9488;
+    --accent2: #14b8a6;
+    --accent-soft: rgba(13,148,136,0.12);
+    --hope: #2563eb;
+    --hope-soft: rgba(37,99,235,0.10);
+    --gold: #c98a0a;
+    --gold-soft: rgba(201,138,10,0.14);
+    --tile: rgba(15,40,60,0.07);
+    --track: rgba(15,40,60,0.08);
+    --input: rgba(15,40,60,0.04);
+    --shadow: 0 6px 20px rgba(15,40,60,0.07);
+    --danger: #dc2626;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background: radial-gradient(ellipse at top, #1a2332 0%, var(--bg) 60%);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    background: linear-gradient(180deg, var(--bg2) 0%, var(--bg) 42%) fixed;
     color: var(--text);
     min-height: 100vh;
+    min-height: 100dvh;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 24px 16px 48px;
+    padding: calc(env(safe-area-inset-top, 0px) + 22px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 36px) max(16px, env(safe-area-inset-left, 0px));
+    transition: background 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
   }
-  header {
-    text-align: center;
-    margin-bottom: 32px;
+  main { width: 100%; max-width: 520px; display: flex; flex-direction: column; gap: 14px; }
+  button { font-family: inherit; cursor: pointer; color: inherit; }
+  button:focus-visible, textarea:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  /* Header */
+  header { text-align: center; padding: 6px 4px 2px; }
+  .hello {
+    font-size: 2.1rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+    background: linear-gradient(135deg, var(--accent2), var(--accent));
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
   }
-  h1 {
-    font-size: 2rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    background: linear-gradient(135deg, #a7f3d0, #5eead4);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+  .subtitle { color: var(--muted); font-size: 0.98rem; margin-top: 4px; font-weight: 500; }
+  .location {
+    display: inline-flex; flex-direction: column; align-items: center; gap: 2px;
+    margin-top: 14px; padding: 9px 16px; border-radius: 16px;
+    background: var(--card); border: 1px solid var(--border);
+    font-size: 0.82rem; color: var(--muted); line-height: 1.35;
   }
-  .subtitle {
-    color: var(--muted);
-    font-size: 0.95rem;
-    margin-top: 6px;
-  }
-  .entry {
-    margin-top: 12px;
-    font-size: 0.85rem;
-    color: var(--muted);
-  }
-  .entry strong { color: var(--text); }
-  .dashboard {
-    width: 100%;
-    max-width: 900px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-  }
-  @media (max-width: 720px) {
-    .dashboard { grid-template-columns: 1fr; }
-  }
+  .location strong { color: var(--text); font-weight: 600; font-size: 0.9rem; }
+  .location .pin { color: var(--accent); margin-right: 4px; }
+  .entry { margin-top: 10px; font-size: 0.8rem; color: var(--muted); }
+  .entry strong { color: var(--text); font-weight: 600; }
+
   .card {
     background: var(--card);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
     border: 1px solid var(--border);
-    border-radius: 20px;
-    padding: 24px;
+    border-radius: 22px;
+    padding: 18px;
     box-shadow: var(--shadow);
   }
-  .card.early { border-color: rgba(96,165,250,0.3); }
-  .card.full { border-color: rgba(45,212,191,0.3); }
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
+  .card-title { font-size: 1rem; font-weight: 650; font-weight: 600; }
+  .section-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .section-head .card-title { white-space: nowrap; }
+  .hint { font-size: 0.76rem; color: var(--muted); }
+
+  /* Celebration */
+  .congrats {
+    display: none; text-align: center; padding: 16px;
+    border-radius: 20px; border: 1px solid var(--gold);
+    background: linear-gradient(135deg, var(--gold-soft), var(--accent-soft));
   }
-  .card-title {
-    font-size: 1.1rem;
-    font-weight: 600;
+  .congrats.show { display: block; animation: pop 0.5s ease; }
+  .congrats .big { font-size: 1.25rem; font-weight: 700; }
+  .congrats .small { font-size: 0.88rem; color: var(--muted); margin-top: 4px; }
+  @keyframes pop { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  /* Hero ring */
+  .hero { display: flex; flex-direction: column; align-items: center; padding: 22px 18px 18px; }
+  .ring-wrap { position: relative; width: min(230px, 64vw); aspect-ratio: 1; }
+  .ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+  .ring-bg { fill: none; stroke: var(--track); stroke-width: 12; }
+  .ring-fg { fill: none; stroke: url(#ringGrad); stroke-width: 12; stroke-linecap: round; transition: stroke-dashoffset 0.8s ease; }
+  .ring-mark { fill: var(--gold); stroke: var(--card-solid); stroke-width: 2; }
+  .ring-center { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .ring-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 600; }
+  .ring-day { font-size: 4rem; font-weight: 800; line-height: 1; letter-spacing: -0.04em; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+  .ring-of { font-size: 0.95rem; color: var(--muted); font-weight: 500; }
+  .hero-meta { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; justify-content: center; }
+  .pill { font-size: 0.78rem; padding: 6px 11px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+  .pill.gold { background: var(--gold-soft); color: var(--gold); }
+
+  /* Targets */
+  .targets { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .target { padding: 16px 14px; }
+  .target.early { border-color: color-mix(in srgb, var(--hope) 35%, transparent); }
+  .target.full { border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .t-name { font-size: 0.92rem; font-weight: 700; }
+  .t-badge { display: inline-block; margin-top: 6px; font-size: 0.68rem; padding: 3px 8px; border-radius: 999px; font-weight: 600; }
+  .early .t-badge { background: var(--hope-soft); color: var(--hope); }
+  .full .t-badge { background: var(--accent-soft); color: var(--accent); }
+  .t-days { font-size: 2.5rem; font-weight: 800; line-height: 1; margin-top: 14px; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .early .t-days { color: var(--hope); }
+  .full .t-days { color: var(--accent); }
+  .t-days small { font-size: 0.8rem; font-weight: 600; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .t-clock { font-size: 0.78rem; color: var(--muted); margin-top: 6px; font-variant-numeric: tabular-nums; }
+  .t-date { font-size: 0.76rem; color: var(--muted); margin-top: 10px; line-height: 1.35; }
+  .bar { height: 6px; background: var(--track); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+  .bar > div { height: 100%; border-radius: 999px; width: 0; transition: width 0.6s ease; }
+  .early .bar > div { background: var(--hope); }
+  .full .bar > div { background: var(--accent); }
+  .t-pct { font-size: 0.72rem; color: var(--muted); margin-top: 5px; }
+
+  /* Grid */
+  .grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 6px; }
+  .tile {
+    aspect-ratio: 1; border-radius: 7px; border: 1px solid transparent; background: var(--tile);
+    padding: 0; position: relative; transition: transform 0.12s ease;
   }
-  .badge {
-    font-size: 0.75rem;
-    padding: 4px 10px;
-    border-radius: 999px;
-    font-weight: 500;
+  .tile:active { transform: scale(0.9); }
+  .tile.done { background: var(--accent); opacity: 0.85; }
+  .tile.today { background: var(--accent2); box-shadow: 0 0 0 2px var(--card-solid), 0 0 0 4px var(--accent2), 0 0 14px var(--accent2); z-index: 1; }
+  .tile.m60::after, .tile.m90::after {
+    content: ""; position: absolute; inset: 22%; border-radius: 50%; background: var(--gold);
   }
-  .badge.early { background: rgba(96,165,250,0.2); color: #93c5fd; }
-  .badge.full { background: var(--accent-soft); color: var(--accent); }
-  .countdown {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin: 20px 0;
+  .tile.m90::after { background: var(--gold); box-shadow: 0 0 6px var(--gold); }
+  .tile.m60, .tile.m90 { border-color: var(--gold); }
+  .tile.sel { outline: 2px solid var(--text); outline-offset: 1px; }
+  .tile-info { margin-top: 12px; text-align: center; font-size: 0.84rem; color: var(--muted); min-height: 1.2em; }
+  .tile-info strong { color: var(--text); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-top: 10px; font-size: 0.72rem; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 5px; }
+  .sw { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .sw.done { background: var(--accent); }
+  .sw.today { background: var(--accent2); box-shadow: 0 0 6px var(--accent2); }
+  .sw.gold { background: var(--gold); border-radius: 50%; }
+
+  /* Milestones */
+  .milestones { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .ms { text-align: center; padding: 12px 6px 10px; border-radius: 16px; background: var(--tile); border: 1px solid transparent; }
+  .ms .medal {
+    width: 42px; height: 42px; margin: 0 auto 6px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 0.95rem; color: var(--muted);
+    background: var(--track); border: 2px solid transparent;
   }
-  .unit {
-    text-align: center;
-    min-width: 64px;
+  .ms.lit { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+  .ms.lit .medal { background: linear-gradient(135deg, var(--accent2), var(--accent)); color: #06201d; box-shadow: 0 4px 14px var(--accent-soft); }
+  [data-theme="sunrise"] .ms.lit .medal { color: #2a1206; }
+  .ms.gold.lit { background: var(--gold-soft); border-color: color-mix(in srgb, var(--gold) 40%, transparent); }
+  .ms.gold.lit .medal { background: linear-gradient(135deg, #ffe096, var(--gold)); }
+  .ms .ms-name { font-size: 0.78rem; font-weight: 600; }
+  .ms .ms-sub { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+  .ms.lit .ms-sub { color: var(--accent); font-weight: 600; }
+  .ms.gold.lit .ms-sub { color: var(--gold); }
+
+  /* Quote */
+  .quote-card { text-align: center; }
+  .quote-text { font-size: 1.02rem; line-height: 1.5; font-weight: 500; font-style: italic; }
+  .quote-by { font-size: 0.78rem; color: var(--muted); margin-top: 8px; }
+  .link-btn { background: none; border: none; color: var(--accent); font-size: 0.8rem; font-weight: 600; padding: 8px 6px 0; }
+
+  /* Check-in */
+  .private { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted); background: var(--tile); padding: 4px 9px; border-radius: 999px; }
+  .moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+  .mood { background: var(--tile); border: 2px solid transparent; border-radius: 14px; padding: 10px 2px 8px; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .mood .emo { font-size: 1.5rem; line-height: 1; }
+  .mood .ml { font-size: 0.66rem; color: var(--muted); font-weight: 600; }
+  .mood.on { border-color: var(--accent); background: var(--accent-soft); }
+  .mood.on .ml { color: var(--accent); }
+  .streak { margin-top: 12px; font-size: 0.84rem; color: var(--muted); text-align: center; }
+  .streak strong { color: var(--text); }
+  .mood-history { display: flex; gap: 5px; justify-content: center; margin-top: 10px; }
+  .mood-history i { font-style: normal; width: 28px; height: 28px; border-radius: 8px; background: var(--tile); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+
+  .divider { height: 1px; background: var(--border); margin: 16px 0; }
+  textarea {
+    width: 100%; min-height: 84px; resize: vertical; border-radius: 14px; padding: 12px;
+    background: var(--input); border: 1px solid var(--border); color: var(--text); font: inherit; font-size: 0.95rem;
   }
-  .unit .num {
-    font-size: 2.4rem;
-    font-weight: 700;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
+  textarea::placeholder { color: var(--muted); }
+  .row { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+  .btn {
+    border: 1px solid var(--border); background: var(--tile); color: var(--text);
+    border-radius: 12px; padding: 10px 14px; font-size: 0.86rem; font-weight: 600;
   }
-  .unit .label {
-    font-size: 0.7rem;
-    color: var(--muted);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-top: 4px;
-  }
-  .target-date {
-    text-align: center;
-    font-size: 0.9rem;
-    color: var(--muted);
-    margin-bottom: 16px;
-  }
-  .progress-wrap {
-    height: 8px;
-    background: rgba(255,255,255,0.08);
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 8px;
-  }
-  .progress-bar {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 0.6s ease;
-  }
-  .progress-bar.early { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
-  .progress-bar.full { background: linear-gradient(90deg, #14b8a6, #2dd4bf); }
-  .progress-text {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 6px;
-  }
-  .stats {
-    margin-top: 28px;
-    width: 100%;
-    max-width: 900px;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 16px;
-  }
-  .stat {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 16px 20px;
-    text-align: center;
-  }
-  .stat .value {
-    font-size: 1.8rem;
-    font-weight: 700;
-    color: var(--accent);
-  }
-  .stat .label {
-    font-size: 0.8rem;
-    color: var(--muted);
-    margin-top: 4px;
-  }
-  footer {
-    margin-top: 40px;
-    text-align: center;
-    font-size: 0.8rem;
-    color: var(--muted);
-  }
-  .quote {
-    margin-top: 8px;
-    font-style: italic;
-    max-width: 480px;
-    margin-left: auto;
-    margin-right: auto;
-  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #06201d; }
+  [data-theme="sunrise"] .btn.primary { color: #2a1206; }
+  [data-theme="light"] .btn.primary { color: #ffffff; }
+  .btn.small { padding: 6px 10px; font-size: 0.76rem; border-radius: 9px; }
+  .btn.danger { color: var(--danger); }
+  .btn:active { transform: scale(0.97); }
+  .entries { list-style: none; margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .entries li { background: var(--input); border: 1px solid var(--border); border-radius: 14px; padding: 10px 12px; }
+  .e-date { font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+  .e-text { font-size: 0.92rem; margin-top: 4px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.45; }
+  .e-actions { display: flex; gap: 6px; margin-top: 8px; }
+  .empty { font-size: 0.84rem; color: var(--muted); text-align: center; margin-top: 12px; }
+  .backup { display: flex; gap: 8px; margin-top: 14px; justify-content: center; flex-wrap: wrap; }
+  .status { font-size: 0.78rem; color: var(--accent); text-align: center; margin-top: 8px; min-height: 1em; }
+
+  /* Share */
+  .share-card { text-align: center; }
+  .share-preview { width: 150px; border-radius: 14px; margin: 4px auto 12px; display: none; box-shadow: var(--shadow); border: 1px solid var(--border); }
+  .share-preview.show { display: block; }
+
+  /* Themes */
+  .themes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .theme-btn { border: 2px solid var(--border); background: var(--tile); border-radius: 14px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 0.76rem; font-weight: 600; }
+  .theme-btn.on { border-color: var(--accent); }
+  .theme-dot { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(128,128,128,0.3); }
+  .theme-dot.teal { background: linear-gradient(135deg, #0b1622 50%, #2dd4bf 50%); }
+  .theme-dot.sunrise { background: linear-gradient(135deg, #1a1116 50%, #fb923c 50%); }
+  .theme-dot.light { background: linear-gradient(135deg, #f4f7f8 50%, #0d9488 50%); }
+
+  footer { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 8px 0 0; line-height: 1.5; }
+  #confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+  @media (max-width: 360px) { .ring-day { font-size: 3.3rem; } .grid { gap: 4px; } }
 </style>
 </head>
 <body>
-<header>
-  <h1>Rehab Countdown</h1>
-  <p class="subtitle">One day at a time</p>
-  <p class="entry">Entered: <strong id="entryDate">—</strong></p>
-</header>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <h1 class="hello">Hey Pinny 👋</h1>
+    <p class="subtitle">One day at a time</p>
+    <div class="location">
+      <strong><span class="pin">📍</span>Lexington Recovery Center</strong>
+      <span>3rd Floor, Garnet Health Medical Center</span>
+      <span>Harris, NY</span>
+    </div>
+    <p class="entry">Entered: <strong>Tuesday, December 15, 2026</strong></p>
+  </header>
 
-<div class="dashboard">
-  <div class="card early">
-    <div class="card-header">
-      <div class="card-title">60-Day Hope</div>
-      <span class="badge early">Possible early exit</span>
-    </div>
-    <div class="target-date" id="target60">—</div>
-    <div class="countdown" id="cd60"></div>
-    <div class="progress-wrap">
-      <div class="progress-bar early" id="bar60" style="width:0%"></div>
-    </div>
-    <div class="progress-text">
-      <span id="pct60">0%</span>
-      <span id="done60">0 days done</span>
-    </div>
+  <div class="congrats" id="congrats" role="status">
+    <div class="big" id="congratsTitle"></div>
+    <div class="small" id="congratsText"></div>
   </div>
 
-  <div class="card full">
-    <div class="card-header">
-      <div class="card-title">90-Day Program</div>
-      <span class="badge full">Full stay</span>
+  <section class="card hero" aria-label="Day progress">
+    <div class="ring-wrap">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="var(--accent2)" style="stop-color: var(--accent2)"/>
+            <stop offset="100%" stop-color="var(--accent)" style="stop-color: var(--accent)"/>
+          </linearGradient>
+        </defs>
+        <circle class="ring-bg" cx="100" cy="100" r="86"/>
+        <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="86"/>
+        <circle class="ring-mark" id="ringMark60" r="5"/>
+      </svg>
+      <div class="ring-center">
+        <div class="ring-label">Day</div>
+        <div class="ring-day" id="dayNum">–</div>
+        <div class="ring-of">of 90</div>
+      </div>
     </div>
-    <div class="target-date" id="target90">—</div>
-    <div class="countdown" id="cd90"></div>
-    <div class="progress-wrap">
-      <div class="progress-bar full" id="bar90" style="width:0%"></div>
+    <div class="hero-meta">
+      <span class="pill" id="pctDone">0% complete</span>
+      <span class="pill gold" id="daysDone">0 days completed</span>
     </div>
-    <div class="progress-text">
-      <span id="pct90">0%</span>
-      <span id="done90">0 days done</span>
-    </div>
-  </div>
-</div>
+  </section>
 
-<div class="stats">
-  <div class="stat">
-    <div class="value" id="daysIn">0</div>
-    <div class="label">Days in rehab</div>
-  </div>
-  <div class="stat">
-    <div class="value" id="daysTo60">—</div>
-    <div class="label">Days to 60</div>
-  </div>
-  <div class="stat">
-    <div class="value" id="daysTo90">—</div>
-    <div class="label">Days to 90</div>
-  </div>
-</div>
+  <section class="targets" aria-label="Targets">
+    <div class="card target early">
+      <div class="t-name">60-Day Hope</div>
+      <span class="t-badge">Possible early exit</span>
+      <div class="t-days"><span id="daysTo60">–</span><small id="daysTo60Label">days</small></div>
+      <div class="t-clock" id="clock60"></div>
+      <div class="t-date">Saturday, Feb 13, 2027</div>
+      <div class="bar"><div id="bar60"></div></div>
+      <div class="t-pct" id="pct60"></div>
+    </div>
+    <div class="card target full">
+      <div class="t-name">90-Day Full Program</div>
+      <span class="t-badge">Full stay</span>
+      <div class="t-days"><span id="daysTo90">–</span><small id="daysTo90Label">days</small></div>
+      <div class="t-clock" id="clock90"></div>
+      <div class="t-date">Monday, Mar 15, 2027</div>
+      <div class="bar"><div id="bar90"></div></div>
+      <div class="t-pct" id="pct90"></div>
+    </div>
+  </section>
 
-<footer>
-  <p class="quote">“The best time to plant a tree was 20 years ago. The second best time is now.”</p>
-  <p style="margin-top:12px;">Share this page with anyone supporting you.</p>
-</footer>
+  <section class="card" aria-label="90-day progress grid">
+    <div class="section-head">
+      <div class="card-title">Your 90 days</div>
+      <div class="hint">Tap a day</div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="tile-info" id="tileInfo">Each square is one day of your stay.</div>
+    <div class="legend">
+      <span><i class="sw done"></i>Completed</span>
+      <span><i class="sw today"></i>Today</span>
+      <span><i class="sw gold"></i>Day 60 &amp; 90</span>
+    </div>
+  </section>
+
+  <section class="card" aria-label="Milestones">
+    <div class="section-head"><div class="card-title">Milestones</div></div>
+    <div class="milestones" id="milestones"></div>
+  </section>
+
+  <section class="card quote-card" aria-label="Daily motivation">
+    <div class="quote-text" id="quoteText"></div>
+    <div class="quote-by" id="quoteBy"></div>
+    <button class="link-btn" id="nextQuote" type="button">Another quote ↻</button>
+  </section>
+
+  <section class="card" aria-label="Private check-in and journal">
+    <div class="section-head">
+      <div class="card-title">Daily check-in</div>
+      <span class="private">🔒 Private · saved only on this device</span>
+    </div>
+    <div class="moods" id="moods" role="group" aria-label="How are you feeling today?"></div>
+    <div class="streak" id="streak"></div>
+    <div class="mood-history" id="moodHistory" aria-label="Last 7 days of check-ins"></div>
+
+    <div class="divider"></div>
+    <div class="section-head" style="margin-bottom:10px">
+      <div class="card-title">Journal</div>
+      <span class="private">🔒 Private</span>
+    </div>
+    <textarea id="journalText" maxlength="4000" placeholder="Write a note to yourself…" aria-label="Journal note"></textarea>
+    <div class="row">
+      <button class="btn primary" id="saveJournal" type="button">Save note</button>
+      <button class="btn" id="cancelEdit" type="button" hidden>Cancel</button>
+    </div>
+    <ul class="entries" id="entries"></ul>
+    <div class="empty" id="noEntries">No notes yet.</div>
+    <div class="backup">
+      <button class="btn small" id="exportBtn" type="button">Export backup</button>
+      <button class="btn small" id="importBtn" type="button">Import backup</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <div class="status" id="journalStatus" role="status"></div>
+  </section>
+
+  <section class="card share-card" aria-label="Share progress">
+    <div class="section-head" style="justify-content:center"><div class="card-title">Share your progress</div></div>
+    <img class="share-preview" id="sharePreview" alt="Progress card preview">
+    <button class="btn primary" id="shareBtn" type="button">Create progress card</button>
+    <div class="status" id="shareStatus" role="status"></div>
+  </section>
+
+  <section class="card" aria-label="Color theme">
+    <div class="section-head"><div class="card-title">Theme</div></div>
+    <div class="themes" id="themes">
+      <button class="theme-btn" type="button" data-theme-choice="teal"><span class="theme-dot teal"></span>Calm Teal</button>
+      <button class="theme-btn" type="button" data-theme-choice="sunrise"><span class="theme-dot sunrise"></span>Warm Sunrise</button>
+      <button class="theme-btn" type="button" data-theme-choice="light"><span class="theme-dot light"></span>Soft Light</button>
+    </div>
+  </section>
+
+  <footer>
+    Lexington Recovery Center · 3rd Floor, Garnet Health Medical Center, Harris, NY<br>
+    You've got this, Pinny. One day at a time.
+  </footer>
+</main>
 
 <script>
-const ENTRY = new Date(2026, 11, 15); // Dec 15, 2026 (month is 0-indexed)
-const TARGET_60 = new Date(ENTRY.getTime() + 60 * 24 * 60 * 60 * 1000);
-const TARGET_90 = new Date(ENTRY.getTime() + 90 * 24 * 60 * 60 * 1000);
+(function () {
+  'use strict';
 
-function pad(n) { return n.toString().padStart(2, '0'); }
+  /* ---------- Calendar-day math (DST safe) ---------- */
+  const ENTRY = new Date(2026, 11, 15, 0, 0, 0);     // Tue Dec 15, 2026
+  const TARGET_60 = new Date(2027, 1, 13, 0, 0, 0);   // Sat Feb 13, 2027
+  const TARGET_90 = new Date(2027, 2, 15, 0, 0, 0);   // Mon Mar 15, 2027
+  const DAY_MS = 86400000;
 
-function formatDate(d) {
-  return d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-}
+  function localMidnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  // Difference in calendar days, immune to 23/25-hour DST days.
+  function daysBetween(a, b) {
+    const ua = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+    const ub = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+    return Math.round((ub - ua) / DAY_MS);
+  }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function ymd(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function fmtLong(d) { return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); }
+  function fmtShort(d) { return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); }
+  const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
+  const $ = (id) => document.getElementById(id);
 
-function getRemaining(target) {
-  const now = new Date();
-  let diff = target - now;
-  if (diff < 0) diff = 0;
-  const totalSeconds = Math.floor(diff / 1000);
-  const days = Math.floor(totalSeconds / 86400);
-  const hours = Math.floor((totalSeconds % 86400) / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-  return { days, hours, minutes, seconds, totalMs: diff };
-}
+  function compute(now) {
+    now = now || new Date();
+    const elapsed = daysBetween(ENTRY, now);                 // completed days since entry (0 on entry day)
+    const dayNum = clamp(elapsed + 1, 1, 90);                 // Day 1 on entry day
+    const completed = clamp(elapsed, 0, 90);
+    const to60 = Math.max(0, daysBetween(now, TARGET_60));
+    const to90 = Math.max(0, daysBetween(now, TARGET_90));
+    return { now, elapsed, dayNum, completed, to60, to90, beforeEntry: elapsed < 0 };
+  }
 
-function renderCountdown(el, rem) {
-  el.innerHTML = `
-    <div class="unit"><div class="num">${rem.days}</div><div class="label">Days</div></div>
-    <div class="unit"><div class="num">${pad(rem.hours)}</div><div class="label">Hours</div></div>
-    <div class="unit"><div class="num">${pad(rem.minutes)}</div><div class="label">Mins</div></div>
-    <div class="unit"><div class="num">${pad(rem.seconds)}</div><div class="label">Secs</div></div>
-  `;
-}
+  /* ---------- Theme ---------- */
+  const THEMES = {
+    teal: '#0b1622',
+    sunrise: '#1a1116',
+    light: '#f4f7f8'
+  };
+  const THEME_KEY = 'rehab-theme';
+  function applyTheme(name) {
+    if (!THEMES[name]) name = 'teal';
+    document.documentElement.setAttribute('data-theme', name);
+    $('themeColorMeta').setAttribute('content', THEMES[name]);
+    document.querySelectorAll('.theme-btn').forEach((b) => b.classList.toggle('on', b.dataset.themeChoice === name));
+    try { localStorage.setItem(THEME_KEY, name); } catch (e) {}
+  }
+  let savedTheme = 'teal';
+  try { savedTheme = localStorage.getItem(THEME_KEY) || 'teal'; } catch (e) {}
+  applyTheme(savedTheme);
+  document.querySelectorAll('.theme-btn').forEach((b) => b.addEventListener('click', () => applyTheme(b.dataset.themeChoice)));
 
-function update() {
-  const now = new Date();
-  const msPerDay = 24 * 60 * 60 * 1000;
+  /* ---------- Ring ---------- */
+  const RING_R = 86;
+  const RING_C = 2 * Math.PI * RING_R;
+  $('ringFg').style.strokeDasharray = RING_C.toFixed(2);
+  (function placeMark() {
+    // Day 60 marker on the ring (60/90 of the way around, starting at top)
+    const a = (60 / 90) * 2 * Math.PI - Math.PI / 2 + Math.PI / 2; // svg is rotated -90deg, so start at 3 o'clock in svg coords = top visually
+    const ang = (60 / 90) * 2 * Math.PI;
+    $('ringMark60').setAttribute('cx', (100 + RING_R * Math.cos(ang)).toFixed(2));
+    $('ringMark60').setAttribute('cy', (100 + RING_R * Math.sin(ang)).toFixed(2));
+  })();
 
-  const daysIn = Math.max(0, Math.floor((now - ENTRY) / msPerDay));
-  document.getElementById('daysIn').textContent = daysIn;
-  document.getElementById('entryDate').textContent = formatDate(ENTRY);
-
-  // 60-day
-  const rem60 = getRemaining(TARGET_60);
-  renderCountdown(document.getElementById('cd60'), rem60);
-  document.getElementById('target60').textContent = 'Target: ' + formatDate(TARGET_60);
-  const pct60 = Math.min(100, Math.max(0, (daysIn / 60) * 100));
-  document.getElementById('bar60').style.width = pct60 + '%';
-  document.getElementById('pct60').textContent = Math.round(pct60) + '%';
-  document.getElementById('done60').textContent = daysIn + ' of 60 days';
-  document.getElementById('daysTo60').textContent = rem60.days;
-
-  // 90-day
-  const rem90 = getRemaining(TARGET_90);
-  renderCountdown(document.getElementById('cd90'), rem90);
-  document.getElementById('target90').textContent = 'Target: ' + formatDate(TARGET_90);
-  const pct90 = Math.min(100, Math.max(0, (daysIn / 90) * 100));
-  document.getElementById('bar90').style.width = pct90 + '%';
-  document.getElementById('pct90').textContent = Math.round(pct90) + '%';
-  document.getElementById('done90').textContent = daysIn + ' of 90 days';
-  document.getElementById('daysTo90').textContent = rem90.days;
-}
-
-update();
-setInterval(update, 1000);
-
-// Register service worker for PWA / offline support
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  /* ---------- Grid ---------- */
+  const grid = $('grid');
+  for (let i = 1; i <= 90; i++) {
+    const t = document.createElement('button');
+    t.type = 'button';
+    t.className = 'tile' + (i === 60 ? ' m60' : '') + (i === 90 ? ' m90' : '');
+    t.dataset.day = i;
+    t.setAttribute('aria-label', 'Day ' + i);
+    grid.appendChild(t);
+  }
+  let selectedTile = null;
+  grid.addEventListener('click', (e) => {
+    const t = e.target.closest('.tile');
+    if (!t) return;
+    const i = Number(t.dataset.day);
+    if (selectedTile) selectedTile.classList.remove('sel');
+    selectedTile = t; t.classList.add('sel');
+    const date = addDays(ENTRY, i - 1);
+    const s = compute();
+    let note = '';
+    if (i === 60) note = ' · 60-day milestone';
+    if (i === 90) note = ' · 90-day milestone';
+    if (!s.beforeEntry && i === s.dayNum && s.elapsed < 90) note += ' · Today';
+    else if (i <= s.completed) note += ' · Completed';
+    $('tileInfo').innerHTML = '<strong>Day ' + i + '</strong> · ' + fmtLong(date) + note;
   });
-}
+
+  /* ---------- Milestones ---------- */
+  const MILESTONES = [7, 14, 30, 45, 60, 90];
+  const msWrap = $('milestones');
+  MILESTONES.forEach((m) => {
+    const d = document.createElement('div');
+    d.className = 'ms' + (m === 60 || m === 90 ? ' gold' : '');
+    d.dataset.m = m;
+    d.innerHTML = '<div class="medal">' + m + '</div><div class="ms-name">Day ' + m + '</div><div class="ms-sub"></div><div class="ms-sub ms-date"></div>';
+    d.querySelector('.ms-date').textContent = fmtShort(addDays(ENTRY, m));
+    msWrap.appendChild(d);
+  });
+
+  /* ---------- Quotes ---------- */
+  const QUOTES = [
+    ['One day at a time.', ''],
+    ['Progress, not perfection.', ''],
+    ['Every day you stay is a day you choose yourself.', ''],
+    ['You don\u2019t have to be perfect, you just have to keep going.', ''],
+    ['Small steps every day add up to big change.', ''],
+    ['The comeback is always stronger than the setback.', ''],
+    ['Courage isn\u2019t the absence of fear; it\u2019s moving forward anyway.', ''],
+    ['Today is a fresh chance to do the next right thing.', ''],
+    ['Healing takes time, and asking for help is a courageous step.', ''],
+    ['You are stronger than you think.', ''],
+    ['Fall seven times, stand up eight.', 'Japanese proverb'],
+    ['It does not matter how slowly you go as long as you do not stop.', 'Confucius'],
+    ['Rock bottom became the solid foundation on which I rebuilt my life.', 'J.K. Rowling'],
+    ['The best time to plant a tree was 20 years ago. The second best time is now.', ''],
+    ['Believe you can and you\u2019re halfway there.', 'Theodore Roosevelt'],
+    ['Start where you are. Use what you have. Do what you can.', 'Arthur Ashe'],
+    ['Tough times never last, but tough people do.', 'Robert H. Schuller'],
+    ['What lies behind us and what lies before us are tiny matters compared to what lies within us.', 'Ralph Waldo Emerson'],
+    ['The only way out is through.', 'Robert Frost'],
+    ['Be patient with yourself. Nothing in nature blooms all year.', ''],
+    ['Your present circumstances don\u2019t determine where you can go; they merely determine where you start.', 'Nido Qubein'],
+    ['Recovery is not a race. You don\u2019t have to feel guilty if it takes you longer than you thought it would.', ''],
+    ['Each morning we are born again. What we do today is what matters most.', 'Buddha'],
+    ['Strength doesn\u2019t come from what you can do. It comes from overcoming the things you once thought you couldn\u2019t.', 'Rikki Rogers'],
+    ['You are worth the effort it takes to heal.', ''],
+    ['Keep going. The people who love you are cheering for you.', ''],
+    ['A little progress each day adds up to big results.', ''],
+    ['Hardships often prepare ordinary people for an extraordinary destiny.', 'C.S. Lewis'],
+    ['Don\u2019t count the days, make the days count.', 'Muhammad Ali'],
+    ['The secret of getting ahead is getting started.', 'Mark Twain'],
+    ['It always seems impossible until it\u2019s done.', 'Nelson Mandela'],
+    ['New beginnings are often disguised as painful endings.', 'Lao Tzu'],
+    ['Pinny, you showed up. That matters more than you know.', ''],
+    ['Breathe. Today only asks one thing of you: just for today.', '']
+  ];
+  let quoteOffset = 0;
+  function showQuote() {
+    const base = Math.max(0, daysBetween(new Date(2026, 0, 1), new Date()));
+    const q = QUOTES[(base + quoteOffset) % QUOTES.length];
+    $('quoteText').textContent = '\u201C' + q[0] + '\u201D';
+    $('quoteBy').textContent = q[1] ? '\u2014 ' + q[1] : '';
+  }
+  $('nextQuote').addEventListener('click', () => { quoteOffset++; showQuote(); });
+
+  /* ---------- Celebration ---------- */
+  let celebrated = false;
+  function burstConfetti() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const c = $('confetti');
+    const ctx = c.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    c.width = innerWidth * dpr; c.height = innerHeight * dpr;
+    ctx.scale(dpr, dpr);
+    const colors = ['#2dd4bf', '#5eead4', '#f5c45c', '#60a5fa', '#fb923c', '#f472b6', '#ffffff'];
+    const parts = [];
+    for (let i = 0; i < 140; i++) {
+      parts.push({
+        x: innerWidth / 2 + (Math.random() - 0.5) * 80,
+        y: innerHeight * 0.3,
+        vx: (Math.random() - 0.5) * 14,
+        vy: -Math.random() * 14 - 4,
+        s: 5 + Math.random() * 6,
+        r: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.3,
+        c: colors[i % colors.length]
+      });
+    }
+    const start = performance.now();
+    function frame(t) {
+      const el = t - start;
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      parts.forEach((p) => {
+        p.vy += 0.35; p.x += p.vx; p.y += p.vy; p.vx *= 0.99; p.r += p.vr;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        ctx.globalAlpha = Math.max(0, 1 - el / 3500);
+        ctx.fillStyle = p.c; ctx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.6);
+        ctx.restore();
+      });
+      if (el < 3500) requestAnimationFrame(frame); else ctx.clearRect(0, 0, innerWidth, innerHeight);
+    }
+    requestAnimationFrame(frame);
+  }
+  function updateCelebration(s) {
+    const box = $('congrats');
+    if (s.to90 === 0) {
+      $('congratsTitle').textContent = '\uD83C\uDF89 90 days complete, Pinny!';
+      $('congratsText').textContent = 'You finished the full program. Congratulations \u2014 one day at a time got you here.';
+      box.classList.add('show');
+    } else if (s.to60 === 0) {
+      $('congratsTitle').textContent = '\uD83C\uDF89 60 days reached, Pinny!';
+      $('congratsText').textContent = 'You hit the 60-day hope milestone. Keep going \u2014 ' + s.to90 + ' days to 90.';
+      box.classList.add('show');
+    } else {
+      box.classList.remove('show');
+      return;
+    }
+    if (!celebrated) { celebrated = true; setTimeout(burstConfetti, 300); }
+  }
+
+  /* ---------- Render ---------- */
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function timeToMidnight(now) {
+    const next = addDays(now, 1);
+    let secs = Math.max(0, Math.round((next - now) / 1000));
+    const h = Math.floor(secs / 3600); secs -= h * 3600;
+    const m = Math.floor(secs / 60); const s = secs - m * 60;
+    return pad(h) + ':' + pad(m) + ':' + pad(s);
+  }
+
+  function render() {
+    const s = compute();
+    $('dayNum').textContent = s.beforeEntry ? '0' : s.dayNum;
+    const frac = s.completed / 90;
+    $('ringFg').style.strokeDashoffset = (RING_C * (1 - frac)).toFixed(2);
+    $('pctDone').textContent = Math.round(frac * 100) + '% complete';
+    $('daysDone').textContent = s.completed + (s.completed === 1 ? ' day' : ' days') + ' completed';
+
+    const setTarget = (key, left, total) => {
+      $(key === 60 ? 'daysTo60' : 'daysTo90').textContent = left === 0 ? '✓' : left;
+      $(key === 60 ? 'daysTo60Label' : 'daysTo90Label').textContent = left === 0 ? 'reached \u2713' : (left === 1 ? 'day to go' : 'days to go');
+      $('clock' + key).textContent = left === 0 ? '' : timeToMidnight(s.now) + ' until tomorrow';
+      const done = clamp(s.completed, 0, total);
+      $('bar' + key).style.width = (done / total * 100) + '%';
+      $('pct' + key).textContent = done + ' of ' + total + ' days \u00B7 ' + Math.round(done / total * 100) + '%';
+    };
+    setTarget(60, s.to60, 60);
+    setTarget(90, s.to90, 90);
+
+    grid.querySelectorAll('.tile').forEach((t) => {
+      const i = Number(t.dataset.day);
+      t.classList.toggle('done', i <= s.completed);
+      t.classList.toggle('today', !s.beforeEntry && s.elapsed < 90 && i === s.dayNum);
+    });
+
+    msWrap.querySelectorAll('.ms').forEach((el) => {
+      const m = Number(el.dataset.m);
+      const sub = el.querySelector('.ms-sub');
+      if (s.completed >= m) { el.classList.add('lit'); sub.textContent = 'Reached \u2713'; }
+      else {
+        el.classList.remove('lit');
+        const left = m - s.completed;
+        sub.textContent = 'in ' + left + (left === 1 ? ' day' : ' days');
+      }
+    });
+
+    updateCelebration(s);
+  }
+
+  /* ---------- Private check-in & journal ---------- */
+  const CHECKIN_KEY = 'rehab-checkins-v1';
+  const JOURNAL_KEY = 'rehab-journal-v1';
+  const MOODS = [
+    { v: 1, e: '\uD83D\uDE1E', l: 'Rough' },
+    { v: 2, e: '\uD83D\uDE15', l: 'Low' },
+    { v: 3, e: '\uD83D\uDE10', l: 'Okay' },
+    { v: 4, e: '\uD83D\uDE42', l: 'Good' },
+    { v: 5, e: '\uD83D\uDE04', l: 'Great' }
+  ];
+  function load(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch (e) { return fallback; }
+  }
+  function save(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); return true; }
+    catch (e) { setStatus('Could not save on this device.'); return false; }
+  }
+  function setStatus(msg) {
+    $('journalStatus').textContent = msg || '';
+    if (msg) setTimeout(() => { if ($('journalStatus').textContent === msg) $('journalStatus').textContent = ''; }, 3500);
+  }
+  let checkins = load(CHECKIN_KEY, {});
+  let journal = load(JOURNAL_KEY, []);
+  if (!checkins || typeof checkins !== 'object' || Array.isArray(checkins)) checkins = {};
+  if (!Array.isArray(journal)) journal = [];
+  let editingId = null;
+
+  const moodsEl = $('moods');
+  MOODS.forEach((m) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'mood'; b.dataset.v = m.v;
+    b.setAttribute('aria-label', m.l);
+    b.innerHTML = '<span class="emo">' + m.e + '</span><span class="ml">' + m.l + '</span>';
+    moodsEl.appendChild(b);
+  });
+  moodsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('.mood');
+    if (!b) return;
+    const today = ymd(new Date());
+    const v = Number(b.dataset.v);
+    if (checkins[today] === v) delete checkins[today]; else checkins[today] = v;
+    save(CHECKIN_KEY, checkins);
+    renderCheckins();
+  });
+
+  function streakCount() {
+    let d = localMidnight(new Date());
+    if (!checkins[ymd(d)]) d = addDays(d, -1); // streak still alive if yesterday was checked
+    let n = 0;
+    while (checkins[ymd(d)]) { n++; d = addDays(d, -1); }
+    return n;
+  }
+  function renderCheckins() {
+    const today = ymd(new Date());
+    moodsEl.querySelectorAll('.mood').forEach((b) => b.classList.toggle('on', Number(b.dataset.v) === checkins[today]));
+    const st = streakCount();
+    const doneToday = !!checkins[today];
+    $('streak').innerHTML = '\uD83D\uDD25 <strong>' + st + '-day</strong> check-in streak' + (doneToday ? ' \u00B7 checked in today \u2713' : ' \u00B7 how are you feeling today?');
+    const hist = $('moodHistory');
+    hist.innerHTML = '';
+    for (let i = 6; i >= 0; i--) {
+      const d = addDays(new Date(), -i);
+      const v = checkins[ymd(d)];
+      const el = document.createElement('i');
+      el.textContent = v ? MOODS[v - 1].e : '\u00B7';
+      el.title = fmtShort(d);
+      hist.appendChild(el);
+    }
+  }
+
+  function renderJournal() {
+    const ul = $('entries');
+    ul.innerHTML = '';
+    const sorted = journal.slice().sort((a, b) => (b.created || 0) - (a.created || 0));
+    sorted.forEach((n) => {
+      const li = document.createElement('li');
+      const d = new Date(n.created || Date.now());
+      const when = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' }) + ' \u00B7 ' +
+        d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) + (n.updated ? ' \u00B7 edited' : '');
+      const dt = document.createElement('div'); dt.className = 'e-date'; dt.textContent = when;
+      const tx = document.createElement('div'); tx.className = 'e-text'; tx.textContent = n.text;
+      const ac = document.createElement('div'); ac.className = 'e-actions';
+      const ed = document.createElement('button'); ed.type = 'button'; ed.className = 'btn small'; ed.textContent = 'Edit';
+      ed.addEventListener('click', () => {
+        editingId = n.id; $('journalText').value = n.text; $('saveJournal').textContent = 'Update note';
+        $('cancelEdit').hidden = false; $('journalText').focus();
+      });
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'btn small danger'; del.textContent = 'Delete';
+      del.addEventListener('click', () => {
+        if (!confirm('Delete this note?')) return;
+        journal = journal.filter((x) => x.id !== n.id);
+        save(JOURNAL_KEY, journal);
+        if (editingId === n.id) resetEditor();
+        renderJournal();
+      });
+      ac.appendChild(ed); ac.appendChild(del);
+      li.appendChild(dt); li.appendChild(tx); li.appendChild(ac);
+      ul.appendChild(li);
+    });
+    $('noEntries').hidden = journal.length > 0;
+  }
+  function resetEditor() {
+    editingId = null; $('journalText').value = ''; $('saveJournal').textContent = 'Save note'; $('cancelEdit').hidden = true;
+  }
+  $('saveJournal').addEventListener('click', () => {
+    const text = $('journalText').value.trim();
+    if (!text) { setStatus('Write something first.'); return; }
+    if (editingId) {
+      const n = journal.find((x) => x.id === editingId);
+      if (n) { n.text = text; n.updated = Date.now(); }
+    } else {
+      journal.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), text, created: Date.now() });
+    }
+    if (save(JOURNAL_KEY, journal)) setStatus(editingId ? 'Note updated.' : 'Note saved.');
+    resetEditor();
+    renderJournal();
+  });
+  $('cancelEdit').addEventListener('click', resetEditor);
+
+  function downloadBlob(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  }
+  $('exportBtn').addEventListener('click', async () => {
+    const data = { app: 'rehab-countdown', version: 2, exported: new Date().toISOString(), checkins, journal };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const name = 'rehab-journal-backup-' + ymd(new Date()) + '.json';
+    const file = new File([blob], name, { type: 'application/json' });
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ files: [file], title: 'Rehab journal backup' });
+        setStatus('Backup ready.');
+        return;
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    downloadBlob(blob, name);
+    setStatus('Backup downloaded.');
+  });
+  $('importBtn').addEventListener('click', () => $('importFile').click());
+  $('importFile').addEventListener('change', (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result));
+        if (!data || typeof data !== 'object') throw new Error('bad');
+        const inCheck = data.checkins && typeof data.checkins === 'object' && !Array.isArray(data.checkins) ? data.checkins : {};
+        const inJournal = Array.isArray(data.journal) ? data.journal : [];
+        if (!confirm('Import backup? This merges it with what is saved on this device.')) return;
+        Object.keys(inCheck).forEach((k) => {
+          const v = Number(inCheck[k]);
+          if (/^\d{4}-\d{2}-\d{2}$/.test(k) && v >= 1 && v <= 5) checkins[k] = v;
+        });
+        const ids = new Set(journal.map((n) => n.id));
+        inJournal.forEach((n) => {
+          if (n && typeof n.text === 'string' && n.text.trim()) {
+            const id = typeof n.id === 'string' ? n.id : Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+            if (!ids.has(id)) { journal.push({ id, text: n.text.slice(0, 4000), created: Number(n.created) || Date.now(), updated: n.updated ? Number(n.updated) : undefined }); ids.add(id); }
+          }
+        });
+        save(CHECKIN_KEY, checkins); save(JOURNAL_KEY, journal);
+        renderCheckins(); renderJournal();
+        setStatus('Backup imported.');
+      } catch (err) { setStatus('That file is not a valid backup.'); }
+    };
+    reader.readAsText(f);
+  });
+
+  /* ---------- Shareable progress card ---------- */
+  function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+  async function drawShareCard() {
+    try { await document.fonts.load('800 120px Inter'); await document.fonts.load('600 40px Inter'); } catch (e) {}
+    const s = compute();
+    const W = 1080, H = 1350;
+    const c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    const ctx = c.getContext('2d');
+    const bg = cssVar('--bg'), bg2 = cssVar('--bg2'), text = cssVar('--text'), muted = cssVar('--muted');
+    const accent = cssVar('--accent'), accent2 = cssVar('--accent2'), gold = cssVar('--gold'), hope = cssVar('--hope');
+    const light = document.documentElement.getAttribute('data-theme') === 'light';
+
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, bg2); g.addColorStop(1, bg);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    const F = "'Inter', -apple-system, sans-serif";
+    ctx.textAlign = 'center';
+    ctx.fillStyle = accent; ctx.font = '800 84px ' + F;
+    ctx.fillText('Hey Pinny', W / 2, 150);
+    ctx.fillStyle = muted; ctx.font = '500 42px ' + F;
+    ctx.fillText('One day at a time', W / 2, 212);
+
+    // ring
+    const cx = W / 2, cy = 560, R = 250;
+    ctx.lineWidth = 38; ctx.lineCap = 'round';
+    ctx.strokeStyle = light ? 'rgba(15,40,60,0.08)' : 'rgba(255,255,255,0.09)';
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.stroke();
+    const rg = ctx.createLinearGradient(cx - R, cy - R, cx + R, cy + R);
+    rg.addColorStop(0, accent2); rg.addColorStop(1, accent);
+    ctx.strokeStyle = rg;
+    const frac = s.completed / 90;
+    if (frac > 0) { ctx.beginPath(); ctx.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); ctx.stroke(); }
+    const m60 = -Math.PI / 2 + Math.PI * 2 * (60 / 90);
+    ctx.fillStyle = gold; ctx.beginPath(); ctx.arc(cx + R * Math.cos(m60), cy + R * Math.sin(m60), 14, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = muted; ctx.font = '600 36px ' + F;
+    ctx.fillText('DAY', cx, cy - 95);
+    ctx.fillStyle = text; ctx.font = '800 230px ' + F;
+    ctx.fillText(String(s.beforeEntry ? 0 : s.dayNum), cx, cy + 95);
+    ctx.fillStyle = muted; ctx.font = '600 48px ' + F;
+    ctx.fillText('of 90', cx, cy + 165);
+
+    // summary line
+    ctx.fillStyle = text; ctx.font = '700 46px ' + F;
+    const summary = 'Day ' + (s.beforeEntry ? 0 : s.dayNum) + ' of 90  \u00B7  ' + s.to60 + ' days to 60  \u00B7  ' + s.to90 + ' days to 90';
+    ctx.fillText(summary, W / 2, 930);
+
+    // two tiles
+    const tiles = [
+      { x: 90, label: '60-Day Hope', val: s.to60, date: 'Sat, Feb 13, 2027', col: hope },
+      { x: 560, label: '90-Day Program', val: s.to90, date: 'Mon, Mar 15, 2027', col: accent }
+    ];
+    tiles.forEach((t) => {
+      ctx.fillStyle = light ? '#ffffff' : 'rgba(255,255,255,0.06)';
+      roundRect(ctx, t.x, 975, 430, 200, 32); ctx.fill();
+      ctx.fillStyle = muted; ctx.font = '600 34px ' + F;
+      ctx.fillText(t.label, t.x + 215, 1030);
+      ctx.fillStyle = t.col; ctx.font = '800 76px ' + F;
+      ctx.fillText(t.val === 0 ? 'Reached \u2713' : t.val + (t.val === 1 ? ' day left' : ' days left'), t.x + 215, 1108);
+      ctx.fillStyle = muted; ctx.font = '500 30px ' + F;
+      ctx.fillText(t.date, t.x + 215, 1152);
+    });
+
+    ctx.fillStyle = text; ctx.font = '600 36px ' + F;
+    ctx.fillText('Lexington Recovery Center', W / 2, 1250);
+    ctx.fillStyle = muted; ctx.font = '500 30px ' + F;
+    ctx.fillText('3rd Floor, Garnet Health Medical Center \u00B7 Harris, NY', W / 2, 1296);
+    return new Promise((res) => c.toBlob(res, 'image/png'));
+  }
+
+  let previewUrl = null;
+  $('shareBtn').addEventListener('click', async () => {
+    const status = $('shareStatus');
+    status.textContent = 'Creating card\u2026';
+    try {
+      const blob = await drawShareCard();
+      if (!blob) throw new Error('no blob');
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+      previewUrl = URL.createObjectURL(blob);
+      $('sharePreview').src = previewUrl; $('sharePreview').classList.add('show');
+      const s = compute();
+      const file = new File([blob], 'pinny-day-' + s.dayNum + '-of-90.png', { type: 'image/png' });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'My rehab progress', text: 'Day ' + s.dayNum + ' of 90 \u00B7 ' + s.to60 + ' days to 60 \u00B7 ' + s.to90 + ' days to 90' });
+          status.textContent = 'Shared.';
+          return;
+        } catch (e) { if (e && e.name === 'AbortError') { status.textContent = ''; return; } }
+      }
+      downloadBlob(blob, file.name);
+      status.textContent = 'Card saved to your downloads.';
+    } catch (e) { status.textContent = 'Could not create the card.'; }
+  });
+
+  /* ---------- Start ---------- */
+  render();
+  showQuote();
+  renderCheckins();
+  renderJournal();
+  setInterval(render, 1000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { render(); renderCheckins(); } });
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js').then((reg) => reg.update()).catch(() => {});
+    });
+  }
+
+  // Exposed for testing
+  window.__rehab = { compute, daysBetween, ENTRY, TARGET_60, TARGET_90, drawShareCard };
+})();
 </script>
 </body>
 </html>

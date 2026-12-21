@@ -1,24 +1,31 @@
 {
   "name": "Rehab Countdown",
   "short_name": "Rehab CD",
-  "description": "Countdown for rehab stay — 60-day hope and 90-day program",
-  "start_url": "/",
+  "description": "Pinny's rehab countdown at Lexington Recovery Center — 60-day hope and 90-day full program",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#0f1419",
-  "theme_color": "#0f1419",
+  "background_color": "#0b1622",
+  "theme_color": "#0b1622",
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "icons/icon-512.jpg",
-      "sizes": "512x512",
-      "type": "image/jpeg",
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.jpg",
-      "sizes": "192x192",
-      "type": "image/jpeg",
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
