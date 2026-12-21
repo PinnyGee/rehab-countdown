@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Rehab Countdown</title>
+<meta name="description" content="Countdown for rehab stay — 60-day hope and 90-day program">
+<meta name="theme-color" content="#0f1419">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rehab CD">
+<link rel="apple-touch-icon" href="icons/icon-512.jpg">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1419;
+    --card: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.12);
+    --text: #f0f4f8;
+    --muted: #8b9bb4;
+    --accent: #2dd4bf;
+    --accent-soft: rgba(45,212,191,0.15);
+    --hope: #34d399;
+    --early: #60a5fa;
+    --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(ellipse at top, #1a2332 0%, var(--bg) 60%);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 48px;
+  }
+  header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #a7f3d0, #5eead4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 6px;
+  }
+  .entry {
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .entry strong { color: var(--text); }
+  .dashboard {
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  @media (max-width: 720px) {
+    .dashboard { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .card.early { border-color: rgba(96,165,250,0.3); }
+  .card.full { border-color: rgba(45,212,191,0.3); }
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+  .badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .badge.early { background: rgba(96,165,250,0.2); color: #93c5fd; }
+  .badge.full { background: var(--accent-soft); color: var(--accent); }
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0;
+  }
+  .unit {
+    text-align: center;
+    min-width: 64px;
+  }
+  .unit .num {
+    font-size: 2.4rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit .label {
+    font-size: 0.7rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+  .target-date {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .progress-wrap {
+    height: 8px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-bar {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.6s ease;
+  }
+  .progress-bar.early { background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+  .progress-bar.full { background: linear-gradient(90deg, #14b8a6, #2dd4bf); }
+  .progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .stats {
+    margin-top: 28px;
+    width: 100%;
+    max-width: 900px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 20px;
+    text-align: center;
+  }
+  .stat .value {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat .label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  footer {
+    margin-top: 40px;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .quote {
+    margin-top: 8px;
+    font-style: italic;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Rehab Countdown</h1>
+  <p class="subtitle">One day at a time</p>
+  <p class="entry">Entered: <strong id="entryDate">—</strong></p>
+</header>
+
+<div class="dashboard">
+  <div class="card early">
+    <div class="card-header">
+      <div class="card-title">60-Day Hope</div>
+      <span class="badge early">Possible early exit</span>
+    </div>
+    <div class="target-date" id="target60">—</div>
+    <div class="countdown" id="cd60"></div>
+    <div class="progress-wrap">
+      <div class="progress-bar early" id="bar60" style="width:0%"></div>
+    </div>
+    <div class="progress-text">
+      <span id="pct60">0%</span>
+      <span id="done60">0 days done</span>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="card-header">
+      <div class="card-title">90-Day Program</div>
+      <span class="badge full">Full stay</span>
+    </div>
+    <div class="target-date" id="target90">—</div>
+    <div class="countdown" id="cd90"></div>
+    <div class="progress-wrap">
+      <div class="progress-bar full" id="bar90" style="width:0%"></div>
+    </div>
+    <div class="progress-text">
+      <span id="pct90">0%</span>
+      <span id="done90">0 days done</span>
+    </div>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="value" id="daysIn">0</div>
+    <div class="label">Days in rehab</div>
+  </div>
+  <div class="stat">
+    <div class="value" id="daysTo60">—</div>
+    <div class="label">Days to 60</div>
+  </div>
+  <div class="stat">
+    <div class="value" id="daysTo90">—</div>
+    <div class="label">Days to 90</div>
+  </div>
+</div>
+
+<footer>
+  <p class="quote">“The best time to plant a tree was 20 years ago. The second best time is now.”</p>
+  <p style="margin-top:12px;">Share this page with anyone supporting you.</p>
+</footer>
+
+<script>
+const ENTRY = new Date(2026, 11, 15); // Dec 15, 2026 (month is 0-indexed)
+const TARGET_60 = new Date(ENTRY.getTime() + 60 * 24 * 60 * 60 * 1000);
+const TARGET_90 = new Date(ENTRY.getTime() + 90 * 24 * 60 * 60 * 1000);
+
+function pad(n) { return n.toString().padStart(2, '0'); }
+
+function formatDate(d) {
+  return d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+}
+
+function getRemaining(target) {
+  const now = new Date();
+  let diff = target - now;
+  if (diff < 0) diff = 0;
+  const totalSeconds = Math.floor(diff / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  return { days, hours, minutes, seconds, totalMs: diff };
+}
+
+function renderCountdown(el, rem) {
+  el.innerHTML = `
+    <div class="unit"><div class="num">${rem.days}</div><div class="label">Days</div></div>
+    <div class="unit"><div class="num">${pad(rem.hours)}</div><div class="label">Hours</div></div>
+    <div class="unit"><div class="num">${pad(rem.minutes)}</div><div class="label">Mins</div></div>
+    <div class="unit"><div class="num">${pad(rem.seconds)}</div><div class="label">Secs</div></div>
+  `;
+}
+
+function update() {
+  const now = new Date();
+  const msPerDay = 24 * 60 * 60 * 1000;
+
+  const daysIn = Math.max(0, Math.floor((now - ENTRY) / msPerDay));
+  document.getElementById('daysIn').textContent = daysIn;
+  document.getElementById('entryDate').textContent = formatDate(ENTRY);
+
+  // 60-day
+  const rem60 = getRemaining(TARGET_60);
+  renderCountdown(document.getElementById('cd60'), rem60);
+  document.getElementById('target60').textContent = 'Target: ' + formatDate(TARGET_60);
+  const pct60 = Math.min(100, Math.max(0, (daysIn / 60) * 100));
+  document.getElementById('bar60').style.width = pct60 + '%';
+  document.getElementById('pct60').textContent = Math.round(pct60) + '%';
+  document.getElementById('done60').textContent = daysIn + ' of 60 days';
+  document.getElementById('daysTo60').textContent = rem60.days;
+
+  // 90-day
+  const rem90 = getRemaining(TARGET_90);
+  renderCountdown(document.getElementById('cd90'), rem90);
+  document.getElementById('target90').textContent = 'Target: ' + formatDate(TARGET_90);
+  const pct90 = Math.min(100, Math.max(0, (daysIn / 90) * 100));
+  document.getElementById('bar90').style.width = pct90 + '%';
+  document.getElementById('pct90').textContent = Math.round(pct90) + '%';
+  document.getElementById('done90').textContent = daysIn + ' of 90 days';
+  document.getElementById('daysTo90').textContent = rem90.days;
+}
+
+update();
+setInterval(update, 1000);
+
+// Register service worker for PWA / offline support
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('service-worker.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
